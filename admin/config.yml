@@ -39,7 +39,8 @@ collections:
           - { label: "교회 주소", name: "address", widget: "string" }
           - { label: "이메일", name: "email", widget: "string" }
           - { label: "유튜브 채널 주소", name: "youtube_url", widget: "string", hint: "예: https://www.youtube.com/@mokyangjungang" }
-          - { label: "소개 영상 유튜브 주소", name: "youtube_video_url", widget: "string", required: false, hint: "소개 영상을 유튜브에 올린 뒤 그 영상 주소를 붙여 넣으세요. 비워 두면 영상 자리가 표시됩니다." }
+          - { label: "교회 소개 영상 파일", name: "intro_video_file", widget: "file", required: false, hint: "동영상 파일(mp4 권장, 50MB 이하)을 올리면 홈페이지에서 바로 재생됩니다. 파일과 유튜브 주소를 모두 넣으면 파일이 우선합니다." }
+          - { label: "교회 소개 영상 유튜브 주소", name: "youtube_video_url", widget: "string", required: false, hint: "소개 영상을 유튜브에 올린 뒤 그 영상 주소를 붙여 넣으세요. 동영상 파일을 올리지 않았을 때 이 주소의 영상이 재생됩니다." }
           - { label: "주차 안내", name: "parking", widget: "string", hint: "예: 주차 가능" }
           - label: "교회 활동 사진"
             name: "gallery_photos"
