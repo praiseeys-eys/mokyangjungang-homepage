@@ -16,5 +16,25 @@
   "email": "praise_eys@hanmail.net",
   "youtube_url": "https://www.youtube.com/@mokyangjungang",
   "youtube_video_url": "",
-  "parking": "주차 가능"
+  "parking": "주차 가능",
+  "gallery_photos": [
+    {
+      "image": "/images/kakaotalk_20261221_121744263_12.jpg"
+    },
+    {
+      "image": "/images/kakaotalk_20261221_122142480_04.webp"
+    },
+    {
+      "image": "/images/kakaotalk_20261221_121744263_11.jpg"
+    },
+    {
+      "image": "/images/kakaotalk_20261221_121744263_01.jpg"
+    },
+    {
+      "image": "/images/kakaotalk_20261221_122142480_03.jpg"
+    },
+    {
+      "image": "/images/kakaotalk_20261221_121744263_03.jpg"
+    }
+  ]
 }
