@@ -6,7 +6,7 @@ backend:
   repo: praiseeys-eys/mokyangjungang-homepage
   branch: main
   # 로그인 인증은 같은 사이트의 /api/auth, /api/callback (Cloudflare Pages Functions)이 중계합니다.
-  base_url: https://example.pages.dev
+  base_url: https://mokyangjungang-homepage.pages.dev
   auth_endpoint: api/auth
 
 # 관리자 화면에서 올린 사진이 저장되는 폴더
