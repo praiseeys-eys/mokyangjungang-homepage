@@ -126,11 +126,11 @@
     background:linear-gradient(transparent 66%,#eee0bd 66%);padding:0 2px}
   .panel .need{margin-top:22px}
   .verse-card{background:linear-gradient(160deg,#173a56 0%,#0e2a44 100%);color:#fff;border-radius:var(--radius);padding:44px 42px;
-    display:flex;flex-direction:column;justify-content:center;gap:18px;position:relative;overflow:hidden}
+    display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:20px;position:relative;overflow:hidden;min-height:100%}
   .verse-card::after{content:"";position:absolute;right:-90px;top:-90px;width:230px;height:230px;border-radius:50%;border:1px solid rgba(255,255,255,.14)}
   .verse-card::before{content:"";width:36px;height:2px;background:var(--gold-soft);border-radius:2px}
   .verse-card .v-label{font-size:.8rem;font-weight:700;letter-spacing:.24em;color:var(--gold-soft)}
-  .verse-card{display:flex;flex-direction:column;justify-content:center}.verse-card blockquote{margin:0;font-family:var(--serif);font-size:clamp(2.15rem,4vw,2.75rem);font-weight:700;line-height:1.5;letter-spacing:-.01em;text-wrap:balance}
+  .verse-card{display:flex;flex-direction:column;justify-content:center}.verse-card blockquote{margin:0;font-family:var(--serif);font-size:clamp(2.3rem,3.6vw,2.9rem);font-weight:700;line-height:1.45;letter-spacing:-.01em;text-wrap:balance}
   .verse-card cite{font-style:normal;color:#b9c9d8;font-weight:600;font-size:.94rem;letter-spacing:.02em}
 
   .pastor{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:44px 42px}
@@ -257,6 +257,7 @@
   .photo-slot.has-photo img{width:100%;height:100%;object-fit:cover;display:block}
   .video-frame.has-video{border-style:solid;padding:0;overflow:hidden;background:#000}
   .video-frame.has-video iframe{width:100%;height:100%;border:0;display:block}
+  .video-frame.has-video video{width:100%;height:100%;border:0;display:block;background:#000;object-fit:contain}
 
   /* 교회 활동 갤러리 */
   .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
@@ -415,8 +416,8 @@
         <p>교회를 영상으로 소개하는 자리입니다.</p>
         <div class="video-frame" id="intro-video-frame" role="img" aria-label="교회 소개 영상 넣을 자리">
           <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5Z"/></svg></span>
-          <strong>교회 소개 영상 넣을 자리 — 유튜브에 올린 뒤 링크를 연결합니다</strong>
-          <span>소개 영상을 교회 유튜브 채널에 올리고 영상 주소를 알려 주시면, 이 자리에서 바로 재생되도록 연결해 드립니다.</span>
+          <strong>교회 소개 영상 넣을 자리</strong>
+          <span>관리자 화면에서 동영상 파일을 올리거나 유튜브 영상 주소를 넣으면, 이 자리에서 바로 재생됩니다.</span>
         </div>
       </div>
     </div>
@@ -636,21 +637,33 @@
             slot.appendChild(img);
           }
         }
+        // 소개 영상: 동영상 파일이 있으면 파일 재생, 없고 유튜브 주소가 있으면 유튜브 임베드
+        var frame = document.getElementById("intro-video-frame");
         var vid = youtubeId(c.youtube_video_url);
-        if (vid) {
-          var frame = document.getElementById("intro-video-frame");
-          if (frame) {
-            frame.classList.add("has-video");
-            frame.removeAttribute("role");
-            frame.innerHTML = "";
-            var iframe = document.createElement("iframe");
-            iframe.src = "https://www.youtube-nocookie.com/embed/" + vid;
-            iframe.title = "목양중앙교회 소개 영상";
-            iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-            iframe.allowFullscreen = true;
-            iframe.loading = "lazy";
-            frame.appendChild(iframe);
-          }
+        if (frame && c.intro_video_file) {
+          frame.classList.add("has-video");
+          frame.removeAttribute("role");
+          frame.removeAttribute("aria-label");
+          frame.innerHTML = "";
+          var video = document.createElement("video");
+          video.src = c.intro_video_file;
+          video.controls = true;
+          video.playsInline = true;
+          video.preload = "metadata";
+          video.setAttribute("aria-label", "목양중앙교회 소개 영상");
+          frame.appendChild(video);
+        } else if (frame && vid) {
+          frame.classList.add("has-video");
+          frame.removeAttribute("role");
+          frame.removeAttribute("aria-label");
+          frame.innerHTML = "";
+          var iframe = document.createElement("iframe");
+          iframe.src = "https://www.youtube-nocookie.com/embed/" + vid;
+          iframe.title = "목양중앙교회 소개 영상";
+          iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+          iframe.allowFullscreen = true;
+          iframe.loading = "lazy";
+          frame.appendChild(iframe);
         }
 
         // 교회 활동 갤러리
