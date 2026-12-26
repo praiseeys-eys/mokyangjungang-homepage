@@ -151,6 +151,7 @@
   .pastor-text .need{margin-top:16px}
   .greeting{margin:24px 0 0;color:#46505b;line-height:1.92;font-size:1.03rem;max-width:34rem;word-break:keep-all}
   .greeting strong{color:var(--ink)}
+  .video-slot[hidden]{display:none}
   .video-slot{margin-top:20px;background:var(--navy-deep);border-radius:var(--radius);padding:44px 42px;color:#fff}
   .video-slot h3{margin:0 0 8px;font-size:1.4rem;font-weight:800;letter-spacing:-.03em}
   .video-slot>p{margin:0 0 28px;color:#b9c9d8;line-height:1.75}
@@ -411,7 +412,7 @@
         </div>
       </div>
 
-      <div class="video-slot">
+      <div class="video-slot" id="intro-video-slot" hidden>
         <h3>교회 소개 영상</h3>
         <p>교회를 영상으로 소개하는 자리입니다.</p>
         <div class="video-frame" id="intro-video-frame" role="img" aria-label="교회 소개 영상 넣을 자리">
@@ -639,8 +640,10 @@
         }
         // 소개 영상: 동영상 파일이 있으면 파일 재생, 없고 유튜브 주소가 있으면 유튜브 임베드
         var frame = document.getElementById("intro-video-frame");
+        var slot = document.getElementById("intro-video-slot");
         var vid = youtubeId(c.youtube_video_url);
         if (frame && c.intro_video_file) {
+          if (slot) slot.hidden = false;
           frame.classList.add("has-video");
           frame.removeAttribute("role");
           frame.removeAttribute("aria-label");
@@ -653,6 +656,7 @@
           video.setAttribute("aria-label", "목양중앙교회 소개 영상");
           frame.appendChild(video);
         } else if (frame && vid) {
+          if (slot) slot.hidden = false;
           frame.classList.add("has-video");
           frame.removeAttribute("role");
           frame.removeAttribute("aria-label");
