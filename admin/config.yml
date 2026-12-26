@@ -1,0 +1,43 @@
+# 목양중앙교회 홈페이지 관리자(Decap CMS) 설정
+# 아래 repo 줄의 '사용자명/저장소이름'을 실제 GitHub 저장소 이름으로 바꾸세요.
+# 예: repo: praiseeys-eys/mokyangjungang-homepage
+backend:
+  name: github
+  repo: praiseeys-eys/mokyangjungang-homepage
+  branch: main
+  # 로그인 인증은 같은 사이트의 /api/auth, /api/callback (Cloudflare Pages Functions)이 중계합니다.
+  base_url: https://example.pages.dev
+  auth_endpoint: api/auth
+
+# 관리자 화면에서 올린 사진이 저장되는 폴더
+media_folder: "images"
+public_folder: "/images"
+
+locale: "ko"
+
+collections:
+  - name: "homepage"
+    label: "홈페이지 내용"
+    files:
+      - name: "content"
+        label: "홈페이지 문구 수정"
+        file: "data/content.json"
+        fields:
+          - { label: "주일예배 시간", name: "sunday_worship_time", widget: "string", hint: "예: 1부 오전 9시 · 2부 오전 11시" }
+          - { label: "금요기도회 시간", name: "friday_prayer_time", widget: "string", hint: "예: 저녁 8시" }
+          - { label: "새벽기도회 시간", name: "dawn_prayer_time", widget: "string", hint: "예: 새벽 5시 30분" }
+          - { label: "교회 소개 첫째 문단", name: "about_paragraph1", widget: "text" }
+          - { label: "교회 소개 둘째 문단", name: "about_paragraph2", widget: "text" }
+          - { label: "교회 소개 셋째 문단", name: "about_paragraph3", widget: "text" }
+          - { label: "목회자 이름·직함", name: "pastor_name_title", widget: "string", hint: "예: 홍길동 담임목사" }
+          - { label: "목회자 인사말", name: "pastor_greeting", widget: "text" }
+          - { label: "목회자 사진", name: "pastor_photo", widget: "image", required: false, hint: "세로형 인물 사진이 잘 어울립니다. 비워 두면 사진 자리가 표시됩니다." }
+          - { label: "공지 제목", name: "notice_title", widget: "string", hint: "예: 신년 특별새벽기도회" }
+          - { label: "공지 날짜", name: "notice_date", widget: "string", hint: "예: 2027년 1월 4일(월)–8일(금)" }
+          - { label: "공지 시간", name: "notice_time", widget: "string", hint: "예: 오전 5시 30분" }
+          - { label: "공지 내용", name: "notice_content", widget: "text" }
+          - { label: "교회 주소", name: "address", widget: "string" }
+          - { label: "이메일", name: "email", widget: "string" }
+          - { label: "유튜브 채널 주소", name: "youtube_url", widget: "string", hint: "예: https://www.youtube.com/@mokyangjungang" }
+          - { label: "소개 영상 유튜브 주소", name: "youtube_video_url", widget: "string", required: false, hint: "소개 영상을 유튜브에 올린 뒤 그 영상 주소를 붙여 넣으세요. 비워 두면 영상 자리가 표시됩니다." }
+          - { label: "주차 안내", name: "parking", widget: "string", hint: "예: 주차 가능" }

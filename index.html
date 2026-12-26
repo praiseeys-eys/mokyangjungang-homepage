@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>목양중앙교회</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#123a5c; --navy-deep:#0c2a44; --navy-soft:#e8f0f7; --navy-tint:#f2f7fb;
+    --ink:#22262b; --muted:#6b7280; --faint:#9aa3ad; --line:#e5e8ec;
+    --gray-bg:#f7f8fa; --charcoal:#2b2e33; --gold:#c8a24a; --radius:16px;
+    --shadow:0 24px 60px rgba(18,58,92,.16); --shadow-sm:0 8px 28px rgba(18,58,92,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--ink);background:#fff;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  a{color:inherit;text-decoration:none}
+  button,a{min-height:44px}
+  :focus-visible{outline:3px solid rgba(18,58,92,.45);outline-offset:3px;border-radius:8px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  .topbar{background:var(--navy-deep);color:#cfe0ee;font-size:.82rem}
+  .topbar-in{display:flex;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+  .topbar .verse{font-family:"Noto Serif KR",serif}
+  .topbar .year{font-weight:600;color:#fff}
+  .topbar .year span{color:#9fc0da;font-weight:500;margin-right:8px}
+
+  header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:14px;padding-bottom:14px}
+  .brand{display:inline-flex;align-items:center;gap:11px;font-weight:800;font-size:1.22rem;letter-spacing:-.03em;color:var(--navy-deep)}
+  .brand-mark{width:38px;height:38px;border-radius:11px;background:var(--navy);color:#fff;display:grid;place-items:center;flex:0 0 38px}
+  .brand-mark svg{width:19px;height:19px}
+  .brand small{display:block;font-size:.68rem;font-weight:600;letter-spacing:.22em;color:var(--faint);margin-top:1px}
+  nav{display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+  nav a{display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;font-weight:600;font-size:.96rem;color:#4b5563;transition:background .25s,color .25s}
+  nav a:hover{color:var(--navy)}
+  nav a.active{background:var(--navy-soft);color:var(--navy);font-weight:700}
+
+  .hero{background:radial-gradient(720px 420px at 88% -10%,#dbe9f4 0%,rgba(219,233,244,0) 62%),
+      linear-gradient(180deg,var(--navy-tint) 0%,#fff 100%);
+    border-bottom:1px solid var(--line);overflow:hidden}
+  .hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:76px 24px 84px}
+  .badge{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #cfdfec;color:var(--navy);
+    font-weight:700;font-size:.84rem;border-radius:999px;padding:7px 14px;box-shadow:var(--shadow-sm)}
+  .badge i{width:7px;height:7px;border-radius:50%;background:var(--gold);display:block}
+  .hero h1{margin:22px 0 0;font-size:clamp(2.5rem,5.6vw,3.9rem);line-height:1.14;font-weight:800;letter-spacing:-.04em}
+  .hero h1 .accent{color:var(--navy)}
+  .hero .lead{margin:20px 0 0;color:var(--muted);font-size:1.08rem;line-height:1.75;max-width:30rem}
+  .hero .lead strong{color:var(--ink)}
+  .hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:12px;
+    font-weight:700;font-size:1rem;transition:transform .2s,background .25s,border-color .25s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-solid{background:var(--navy);color:#fff;box-shadow:0 12px 28px rgba(18,58,92,.28)}
+  .btn-solid:hover{background:var(--navy-deep)}
+  .btn-outline{border:1.5px solid #c3d2e0;color:var(--navy);background:#fff}
+  .btn-outline:hover{border-color:var(--navy)}
+  .hero-note{margin:18px 0 0;color:var(--faint);font-size:.88rem}
+
+  .preview{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;transform:rotate(1.2deg)}
+  .preview-bar{display:flex;align-items:center;gap:7px;padding:13px 18px;border-bottom:1px solid var(--line);background:#fbfcfd}
+  .preview-bar i{width:10px;height:10px;border-radius:50%;background:#d7dee6;display:block}
+  .preview-bar span{margin-left:8px;font-size:.82rem;font-weight:600;color:var(--faint)}
+  .preview-sky{background:linear-gradient(180deg,#bcd6ec 0%,#dcebf6 55%,#f4e8c8 100%);padding:26px 26px 0;text-align:center}
+  .preview-sky svg{width:min(230px,70%);height:auto;display:block;margin:0 auto}
+  .preview-body{padding:22px 26px 26px}
+  .preview-body h3{margin:0;font-size:1.05rem;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .preview-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #eef1f4;font-size:.95rem}
+  .preview-row:last-child{border-bottom:0;padding-bottom:2px}
+  .preview-row .name{font-weight:700}
+  .preview-row .sub{display:block;color:var(--faint);font-size:.82rem;font-weight:500;margin-top:2px}
+
+  .need{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;background:var(--navy-soft);color:var(--navy);
+    border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:700}
+  .need::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  .time{display:inline-flex;align-items:center;gap:6px;background:var(--navy-soft);color:var(--navy);
+    border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+  .preview-row .time{text-align:right;justify-content:flex-end}
+  .value{font-weight:700;color:var(--navy);overflow-wrap:anywhere;text-align:right}
+  a.value:hover{text-decoration:underline}
+  .cta .time{background:rgba(255,255,255,.12);color:#fff}
+  .map-box .addr{display:block;font-size:1.18rem;font-weight:800;color:var(--navy-deep);letter-spacing:-.02em;margin-bottom:6px}
+  .duo-card .btn{align-self:flex-start;padding:12px 22px;font-size:.96rem}
+
+  section.block{padding:84px 0;scroll-margin-top:76px}
+  section.block.gray{background:var(--gray-bg)}
+  .sec-head{text-align:center;max-width:36rem;margin:0 auto 44px}
+  .sec-head h2{margin:0;font-size:clamp(1.7rem,3.6vw,2.15rem);font-weight:800;letter-spacing:-.035em}
+  .sec-head p{margin:12px 0 0;color:var(--muted);line-height:1.7}
+  .sec-head .rule{width:44px;height:3px;border-radius:3px;background:var(--navy);margin:0 auto 18px}
+
+  .core{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .core-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;
+    display:flex;flex-direction:column;gap:12px;transition:transform .25s,box-shadow .25s,border-color .25s}
+  .core-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm);border-color:#cfdfec}
+  .icon-circle{width:54px;height:54px;border-radius:50%;background:var(--navy-soft);color:var(--navy);display:grid;place-items:center;flex:0 0 auto}
+  .icon-circle svg{width:25px;height:25px}
+  .core-card h3{margin:2px 0 0;font-size:1.18rem;font-weight:800;letter-spacing:-.02em}
+  .core-card p{margin:0;color:var(--muted);line-height:1.7;font-size:.96rem;flex:1}
+  .core-card .more{font-weight:700;font-size:.93rem;color:var(--navy);display:inline-flex;align-items:center;gap:5px}
+  .core-card .more svg{width:15px;height:15px;transition:transform .25s}
+  .core-card:hover .more svg{transform:translateX(3px)}
+  .core-card .need{align-self:flex-start}
+
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:stretch}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px 32px}
+  .panel p{margin:0;color:#4b5563;line-height:1.85;font-size:1.02rem}
+  .panel p + p{margin-top:14px}
+  .panel p strong{color:var(--ink)}
+  .panel p .vision{color:var(--navy-deep);font-weight:800;
+    background:linear-gradient(transparent 62%,#f3e3b8 62%);padding:0 2px}
+  .panel .need{margin-top:22px}
+  .verse-card{background:var(--navy);color:#fff;border-radius:var(--radius);padding:34px 32px;
+    display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative;overflow:hidden}
+  .verse-card::after{content:"";position:absolute;right:-70px;top:-70px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.07)}
+  .verse-card .v-label{font-size:.82rem;font-weight:700;letter-spacing:.18em;color:#9fc0da}
+  .verse-card blockquote{margin:0;font-family:"Noto Serif KR",serif;font-size:clamp(1.45rem,3vw,1.85rem);font-weight:700;line-height:1.5}
+  .verse-card cite{font-style:normal;color:#cfe0ee;font-weight:600;font-size:.94rem}
+
+  .pastor{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px 32px}
+  .pastor-head{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+  .pastor-head h3{margin:0;font-size:1.35rem;font-weight:800;letter-spacing:-.03em}
+  .pastor-grid{display:grid;grid-template-columns:280px 1fr;gap:36px;align-items:start}
+  .photo-slot{aspect-ratio:3/4;border:1.5px dashed #b9cddd;border-radius:20px;
+    background:linear-gradient(180deg,var(--navy-tint) 0%,var(--navy-soft) 100%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    text-align:center;padding:24px;color:var(--navy)}
+  .photo-slot .icon-circle{width:76px;height:76px;background:#fff}
+  .photo-slot .icon-circle svg{width:36px;height:36px}
+  .photo-slot strong{font-size:1.02rem;font-weight:800;letter-spacing:-.02em}
+  .photo-slot span{color:var(--muted);font-size:.88rem;line-height:1.6}
+  .pastor-text{padding-top:6px}
+  .pastor-text .tag{font-size:.78rem;font-weight:800;letter-spacing:.12em;color:var(--navy);background:var(--navy-soft);border-radius:999px;padding:5px 12px}
+  .pastor-name{margin:16px 0 0;font-size:clamp(1.5rem,3vw,1.9rem);font-weight:800;letter-spacing:-.035em;line-height:1.3}
+  .pastor-text .need{margin-top:14px}
+  .greeting{margin:22px 0 0;color:#4b5563;line-height:1.85;font-size:1.02rem;max-width:34rem}
+  .greeting strong{color:var(--ink)}
+  .video-slot{margin-top:18px;background:var(--navy-deep);border-radius:var(--radius);padding:34px 32px;color:#fff}
+  .video-slot h3{margin:0 0 6px;font-size:1.35rem;font-weight:800;letter-spacing:-.03em}
+  .video-slot>p{margin:0 0 24px;color:#cfe0ee;line-height:1.7}
+  .video-frame{aspect-ratio:16/9;border:1.5px dashed rgba(255,255,255,.45);border-radius:20px;
+    background:radial-gradient(520px 260px at 50% 0%,rgba(127,168,201,.45) 0%,rgba(127,168,201,0) 65%),rgba(255,255,255,.05);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+    text-align:center;padding:28px}
+  .play-btn{width:72px;height:72px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;box-shadow:0 14px 32px rgba(0,0,0,.28)}
+  .play-btn svg{width:28px;height:28px;margin-left:4px}
+  .video-frame strong{font-size:1.08rem;font-weight:800;letter-spacing:-.02em;line-height:1.55;max-width:30rem}
+  .video-frame span{color:#cfe0ee;font-size:.92rem;line-height:1.65;max-width:32rem}
+
+  .worship{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .w-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;
+    display:flex;flex-direction:column;gap:10px;align-items:flex-start;transition:transform .25s,box-shadow .25s}
+  .w-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm)}
+  .w-card h3{margin:4px 0 0;font-size:1.12rem;font-weight:800;letter-spacing:-.02em}
+  .w-card p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.65;flex:1}
+
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .duo-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px 30px;
+    display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+  .duo-card .tag{font-size:.78rem;font-weight:800;letter-spacing:.12em;color:var(--navy);background:var(--navy-soft);border-radius:999px;padding:5px 12px}
+  .duo-card h3{margin:0;font-size:1.32rem;font-weight:800;letter-spacing:-.03em;line-height:1.35}
+  .duo-card p{margin:0;color:var(--muted);line-height:1.75;flex:1}
+  .duo-card .needs{display:flex;gap:8px;flex-wrap:wrap}
+
+  .visit-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;align-items:stretch}
+  .info-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:17px 0;border-bottom:1px solid #eef1f4}
+  .info-row:first-child{padding-top:2px}
+  .info-row:last-child{border-bottom:0;padding-bottom:2px}
+  .info-row .label{display:flex;align-items:center;gap:11px;font-weight:700}
+  .info-row .label .icon-circle{width:40px;height:40px}
+  .info-row .label .icon-circle svg{width:19px;height:19px}
+  .info-row .label small{display:block;color:var(--faint);font-weight:500;font-size:.84rem;margin-top:2px}
+  .map-box{border:1px dashed #b9cddd;border-radius:var(--radius);background:var(--navy-tint);
+    min-height:280px;display:grid;place-items:center;text-align:center;padding:32px}
+  .map-box .pin{color:var(--navy);margin-bottom:12px;display:flex;justify-content:center}
+  .map-box .pin svg{width:40px;height:40px}
+  .map-box p{margin:0 0 16px;color:var(--muted);line-height:1.7}
+
+  .cta{background:var(--navy);color:#fff;text-align:center;padding:78px 0;position:relative;overflow:hidden}
+  .cta::before,.cta::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.06)}
+  .cta::before{width:340px;height:340px;left:-130px;top:-170px}
+  .cta::after{width:260px;height:260px;right:-90px;bottom:-150px}
+  .cta .wrap{position:relative;z-index:1}
+  .cta .c-label{font-size:.84rem;font-weight:700;letter-spacing:.2em;color:#9fc0da}
+  .cta h2{margin:14px 0 0;font-size:clamp(1.8rem,4.2vw,2.5rem);font-weight:800;letter-spacing:-.035em;line-height:1.3}
+  .cta p{margin:16px auto 0;color:#cfe0ee;line-height:1.75;max-width:34rem}
+  .cta .needs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+  .cta .need{background:rgba(255,255,255,.12);color:#fff}
+  .btn-white{background:#fff;color:var(--navy);margin-top:28px;box-shadow:0 14px 32px rgba(0,0,0,.22)}
+  .btn-white:hover{background:var(--navy-soft)}
+
+  footer{background:var(--charcoal);color:#b9bec6;padding:52px 0 44px}
+  .footer-in{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+  .f-brand{display:flex;align-items:center;gap:11px;color:#fff;font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
+  .f-brand .brand-mark{background:rgba(255,255,255,.12)}
+  footer p{margin:14px 0 0;line-height:1.75;font-size:.93rem}
+  .f-links{display:flex;gap:4px;flex-wrap:wrap;align-content:flex-start}
+  .f-links a{padding:8px 12px;border-radius:999px;font-weight:600;font-size:.92rem;color:#d5d9df}
+  .f-links a:hover{background:rgba(255,255,255,.08);color:#fff}
+  .f-bottom{margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.87rem;color:#8b919a}
+  footer .need{background:rgba(255,255,255,.1);color:#e8ebef}
+
+  @media (max-width:920px){
+    .hero-in{grid-template-columns:1fr;gap:44px;padding:56px 24px 64px}
+    .preview{transform:none;max-width:520px}
+    .core{grid-template-columns:repeat(2,1fr)}
+    .worship{grid-template-columns:repeat(2,1fr)}
+    .about-grid,.duo,.visit-grid{grid-template-columns:1fr}
+    .pastor-grid{grid-template-columns:240px 1fr;gap:28px}
+    section.block{padding:64px 0}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 18px}
+    .hero-in{padding-left:18px;padding-right:18px}
+    .header-in{flex-direction:column;align-items:flex-start;gap:8px;padding-top:12px;padding-bottom:12px}
+    nav{justify-content:flex-start;margin-left:-9px;flex-wrap:nowrap}
+    nav a{padding:8px 9px;font-size:.9rem;white-space:nowrap}
+    .topbar-in{justify-content:center;text-align:center}
+    .worship{grid-template-columns:1fr}
+    .core{grid-template-columns:1fr}
+    .panel,.duo-card,.pastor,.video-slot{padding:26px 22px}
+    .pastor-grid{grid-template-columns:1fr;gap:24px}
+    .photo-slot{max-width:300px;width:100%;margin:0 auto}
+    .hero-cta .btn{flex:1}
+    .footer-in{flex-direction:column}
+  }
+  .photo-slot.has-photo{border-style:solid;padding:0;overflow:hidden}
+  .photo-slot.has-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .video-frame.has-video{border-style:solid;padding:0;overflow:hidden;background:#000}
+  .video-frame.has-video iframe{width:100%;height:100%;border:0;display:block}
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+    .preview{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <span class="verse">“보라 새 것이 되었도다” · 고린도후서 5장 17절</span>
+    <span class="year"><span>2027년 표어</span>새것이 되는 은혜</span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="목양중앙교회 홈으로">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.2 3h3.6v5.2H19v3.6h-5.2V21h-3.6v-9.2H5V8.2h5.2Z"/></svg></span>
+      <span>목양중앙교회<small>MOYANG CENTRAL CHURCH</small></span>
+    </a>
+    <nav aria-label="주 메뉴">
+      <a href="#about" data-nav="about">교회 소개</a>
+      <a href="#worship" data-nav="worship">예배 안내</a>
+      <a href="#sermon" data-nav="sermon">설교 말씀</a>
+      <a href="#notice" data-nav="notice">공지</a>
+      <a href="#visit" data-nav="visit">오시는 길</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="badge"><i aria-hidden="true"></i>2027년 표어 · 고린도후서 5장 17절</span>
+        <h1>보라,<br><span class="accent">새 것이</span> 되었도다</h1>
+        <p class="lead">무너진 자리에서 <strong>다시 시작하시는 하나님의 은혜</strong>를 함께 누리는 교회입니다. 처음 오시는 분도 편하게 예배하실 수 있도록 안내해 드립니다.</p>
+        <div class="hero-cta">
+          <a class="btn btn-solid" href="#worship">예배 안내 보기</a>
+          <a class="btn btn-outline" href="#about">교회 소개</a>
+        </div>
+        <p class="hero-note">예배 시간과 오시는 길은 아래에서 확인하실 수 있습니다.</p>
+      </div>
+      <div class="preview" aria-label="예배 안내 미리보기">
+        <div class="preview-bar" aria-hidden="true"><i></i><i></i><i></i><span>목양중앙교회 · 예배 안내</span></div>
+        <div class="preview-sky" aria-hidden="true">
+          <svg viewBox="0 0 260 150" role="img" aria-label="">
+            <circle cx="130" cy="86" r="34" fill="#f6cf7d"/>
+            <path d="M124 58h12v16h16v12h-16v40h-12V86h-16V74h16Z" fill="#123a5c"/>
+            <path d="M0 150V118Q58 88 118 112Q178 136 260 104V150Z" fill="#7fa8c9"/>
+            <path d="M0 150v-16Q70 108 140 130Q205 148 260 128v22Z" fill="#123a5c"/>
+          </svg>
+        </div>
+        <div class="preview-body">
+          <h3>예배 시간</h3>
+          <div class="preview-row"><span><span class="name">주일예배</span><span class="sub">온 가족이 함께 드리는 예배</span></span><span class="time" data-content="sunday_worship_time" data-format="break-dot">1부 오전 9시<br>2부 오전 11시</span></div>
+          <div class="preview-row"><span><span class="name">금요기도회</span><span class="sub">함께 부르짖어 기도하는 밤</span></span><span class="time" data-content="friday_prayer_time">저녁 8시</span></div>
+          <div class="preview-row"><span><span class="name">새벽기도회</span><span class="sub">하루를 말씀으로 여는 새벽</span></span><span class="time" data-content="dawn_prayer_time">새벽 5시 30분</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" aria-label="핵심 안내">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule" aria-hidden="true"></div>
+        <h2>목양중앙교회에 오신 것을 환영합니다</h2>
+        <p>교회 소개부터 예배 시간, 설교 말씀까지<br>필요한 안내를 한곳에 모았습니다.</p>
+      </div>
+      <div class="core">
+        <a class="core-card" href="#about">
+          <span class="icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7"/><path d="M4 21v-6.5L12 8l8 6.5V21"/><path d="M12 3v3.5M10.2 4.8h3.6"/><path d="M3 21h18"/></svg></span>
+          <h3>교회 소개</h3>
+          <p>‘하나님의 말씀으로 세상을 변혁하는 교회’라는 비전을 품은 공동체를 소개합니다.</p>
+          <span class="more">소개 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="core-card" href="#worship">
+          <span class="icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+          <h3>예배 안내</h3>
+          <p>주일예배와 주중 예배 시간을 한눈에 확인하실 수 있습니다.</p>
+          <span class="more">예배 시간 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="core-card" href="#sermon">
+          <span class="icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
+          <h3>설교 말씀</h3>
+          <p>주일 설교와 기도회 말씀을 이곳에서 다시 들으실 수 있습니다.</p>
+          <span class="more">말씀 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="core-card" href="#visit">
+          <span class="icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.2 3-5 6-5s5.2 1.8 6 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M17.8 15.3c1.7.7 2.8 2.3 3.2 4.7"/></svg></span>
+          <h3>새가족 안내</h3>
+          <p>처음 방문하시면 예배 후 안내를 받으실 수 있습니다.</p>
+          <span class="more">오시는 길 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block gray" id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule" aria-hidden="true"></div>
+        <h2>교회 소개</h2>
+        <p>하나님의 말씀으로 세상을 변혁하는 교회</p>
+      </div>
+      <div class="about-grid">
+        <div class="panel">
+          <p data-content="about_paragraph1">우리 목양중앙교회는 <span class="vision">‘하나님의 말씀으로 세상을 변혁하는 교회’</span>라는 비전 아래, 말씀의 반석 위에 견고해지고 평신도를 사역자로 세우며 건강한 가정과 다음세대를 세우고 지역 사회의 변화를 일으키는 교회를 지향합니다.</p>
+          <p data-content="about_paragraph2">예배와 말씀으로 성도들의 회복을 돕고, 양육과 훈련으로 그리스도를 닮아가며, 가정과 다음세대를 세우고, 섬김과 파송으로 선한 영향력을 나타내고자 합니다.</p>
+          <p data-content="about_paragraph3">이를 통해 말씀으로 세상을 보고 제자의 삶으로 증거하며, 가정이 행복해지고 자녀들이 믿음의 유산을 이어가며, 삶의 현장에서 섬김을 실천하고 한 영혼을 귀하게 여기고 세우는 성도가 함께 자라갑니다.</p>
+        </div>
+        <div class="verse-card">
+          <span class="v-label">2027년 표어</span>
+          <blockquote>“보라 새 것이<br>되었도다”</blockquote>
+          <cite>고린도후서 5장 17절</cite>
+        </div>
+      </div>
+
+      <div class="pastor">
+        <div class="pastor-head">
+          <span class="icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c1-3.8 3.8-5.8 7.5-5.8s6.5 2 7.5 5.8"/></svg></span>
+          <h3>목회자 소개</h3>
+        </div>
+        <div class="pastor-grid">
+          <div class="photo-slot" id="pastor-photo-slot" role="img" aria-label="목회자 사진 넣을 자리">
+            <span class="icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c1-3.8 3.8-5.8 7.5-5.8s6.5 2 7.5 5.8"/></svg></span>
+            <strong>목회자 사진 넣을 자리</strong>
+            <span>세로형 인물 사진을 보내 주시면<br>이 자리에 넣어 드립니다.</span>
+          </div>
+          <div class="pastor-text">
+            <span class="tag">담임목사 인사말</span>
+            <p class="pastor-name" data-content="pastor_name_title">이름 · 직함 입력 필요</p>
+            <span class="need">인사말 입력 필요</span>
+            <p class="greeting" data-content="pastor_greeting">목회자 인사말이 들어갈 자리입니다. 사진과 이름·직함, 인사말을 보내 주시면 이 자리에 그대로 넣어 드립니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-slot">
+        <h3>교회 소개 영상</h3>
+        <p>교회를 영상으로 소개하는 자리입니다.</p>
+        <div class="video-frame" id="intro-video-frame" role="img" aria-label="교회 소개 영상 넣을 자리">
+          <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5Z"/></svg></span>
+          <strong>교회 소개 영상 넣을 자리 — 유튜브에 올린 뒤 링크를 연결합니다</strong>
+          <span>소개 영상을 교회 유튜브 채널에 올리고 영상 주소를 알려 주시면, 이 자리에서 바로 재생되도록 연결해 드립니다.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="worship">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule" aria-hidden="true"></div>
+        <h2>예배 안내</h2>
+        <p>한 주간의 예배와 기도 모임을 안내합니다.</p>
+      </div>
+      <div class="worship">
+        <div class="w-card">
+          <span class="icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="4"/><path d="M12 6V4M5.6 8.6 4.2 7.2M18.4 8.6l1.4-1.4M3 20h18"/></svg></span>
+          <h3>주일예배</h3><p>온 가족이 함께 드리는 주일 예배입니다.</p>
+          <span class="time" data-content="sunday_worship_time">1부 오전 9시 · 2부 오전 11시</span>
+        </div>
+        <div class="w-card">
+          <span class="icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg></span>
+          <h3>금요기도회</h3><p>함께 부르짖어 기도하는 금요일 밤입니다.</p>
+          <span class="time" data-content="friday_prayer_time">저녁 8시</span>
+        </div>
+        <div class="w-card">
+          <span class="icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M5.6 6.6 4.2 5.2M18.4 6.6l1.4-1.4"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M3 21h18M3 18h2M19 18h2"/></svg></span>
+          <h3>새벽기도회</h3><p>하루를 말씀으로 여는 새벽 기도입니다.</p>
+          <span class="time" data-content="dawn_prayer_time">새벽 5시 30분</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block gray" id="sermon">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule" aria-hidden="true"></div>
+        <h2>설교 말씀과 공지</h2>
+        <p>지난 말씀을 다시 듣고, 교회 소식을 확인하세요.</p>
+      </div>
+      <div class="duo">
+        <div class="duo-card">
+          <span class="tag">설교 말씀</span>
+          <h3>주일 설교 다시 듣기</h3>
+          <p>주일 설교와 기도회 말씀을 교회 유튜브 채널에서 다시 들으실 수 있습니다. 새 말씀이 올라올 때마다 채널에서 바로 보실 수 있습니다.</p>
+          <a class="btn btn-solid" id="youtube-channel-link" href="https://www.youtube.com/@mokyangjungang" target="_blank" rel="noopener noreferrer">유튜브에서 설교 듣기</a>
+        </div>
+        <div class="duo-card" id="notice" style="scroll-margin-top:96px">
+          <span class="tag">공지</span>
+          <h3 data-content="notice_title">신년 특별새벽기도회</h3>
+          <p data-content="notice_content">한 해를 은혜로 마무리하고, 새해를 말씀과 기도로 시작합니다. 신년 특별새벽기도회에서는 마태복음 1–5장을 함께 읽으며 “보라 새 것이 되었도다”의 은혜를 나눕니다.</p>
+          <div class="needs"><span class="time" data-content="notice_date">2027년 1월 4일(월)–8일(금)</span><span class="time" data-content="notice_time">오전 5시 30분</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="visit">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule" aria-hidden="true"></div>
+        <h2>오시는 길</h2>
+        <p>처음 오시는 분도 편하게 찾아오실 수 있도록 안내합니다.</p>
+      </div>
+      <div class="visit-grid">
+        <div class="panel">
+          <div class="info-row">
+            <span class="label"><span class="icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+            <span>교회 주소<small>서울시 강서구</small></span></span>
+            <span class="value" data-content="address">서울시 강서구 초록마을로 144</span>
+          </div>
+          <div class="info-row">
+            <span class="label"><span class="icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+            <span>이메일<small>궁금한 점은 메일로 문의해 주세요</small></span></span>
+            <a class="value" data-content="email" data-mailto="1" href="mailto:praise_eys@hanmail.net">praise_eys@hanmail.net</a>
+          </div>
+          <div class="info-row">
+            <span class="label"><span class="icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16 6.5 8.5A2 2 0 0 1 8.5 7h7a2 2 0 0 1 2 1.5L19 16"/><path d="M4 16h16v4h-2.5v-1.5h-11V20H4Z"/><circle cx="7.5" cy="13.5" r=".6" fill="currentColor"/><circle cx="16.5" cy="13.5" r=".6" fill="currentColor"/></svg></span>
+            <span>주차 안내<small>차로 오시는 분을 위한 주차 안내입니다</small></span></span>
+            <span class="value" data-content="parking">주차 가능</span>
+          </div>
+        </div>
+        <div class="map-box">
+          <div>
+            <div class="pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+            <p><span class="addr" data-content="address">서울시 강서구 초록마을로 144</span>목양중앙교회는 이곳에 있습니다. 주차 가능합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <div class="wrap">
+      <span class="c-label" data-content="notice_title">신년 특별새벽기도회</span>
+      <h2>새해, 말씀과 기도로<br>새것이 되는 은혜를 누리세요</h2>
+      <p>마태복음 1–5장을 함께 읽으며 2027년을 시작합니다.</p>
+      <div class="needs"><span class="time" data-content="notice_date">2027년 1월 4일(월)–8일(금)</span><span class="time" data-content="notice_time">오전 5시 30분</span></div>
+      <a class="btn btn-white" href="#worship">예배 안내 보기</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-in">
+      <div>
+        <span class="f-brand">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.2 3h3.6v5.2H19v3.6h-5.2V21h-3.6v-9.2H5V8.2h5.2Z"/></svg></span>
+          목양중앙교회
+        </span>
+        <p>“보라 새 것이 되었도다” · 고린도후서 5장 17절<br>말씀 안에서 회복되고, 함께 다시 세워져 가는 공동체</p>
+      </div>
+      <nav class="f-links" aria-label="하단 메뉴">
+        <a href="#about">교회 소개</a><a href="#worship">예배 안내</a><a href="#sermon">설교 말씀</a><a href="#notice">공지</a><a href="#visit">오시는 길</a>
+      </nav>
+    </div>
+    <div class="f-bottom">
+      <span>목양중앙교회</span>
+      <span><span data-content="address">서울시 강서구 초록마을로 144</span> · <a data-content="email" data-mailto="1" href="mailto:praise_eys@hanmail.net">praise_eys@hanmail.net</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var links = document.querySelectorAll("header nav a[data-nav]");
+    var sections = [];
+    links.forEach(function (link) {
+      var el = document.getElementById(link.getAttribute("data-nav"));
+      if (el) sections.push({ el: el, link: link });
+    });
+    function onScroll() {
+      var pos = window.scrollY + 160;
+      var current = null;
+      sections.forEach(function (s) { if (s.el.offsetTop <= pos) current = s; });
+      links.forEach(function (link) { link.classList.remove("active"); });
+      if (current) current.link.classList.add("active");
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+
+<script>
+  // 관리자 화면(Decap CMS)에서 고친 내용을 data/content.json에서 읽어 채웁니다.
+  // 불러오지 못하면 HTML에 적힌 기본 내용이 그대로 보입니다.
+  (function () {
+    function youtubeId(url) {
+      if (!url) return null;
+      var m = String(url).match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      return m ? m[1] : null;
+    }
+    fetch("data/content.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (c) {
+        document.querySelectorAll("[data-content]").forEach(function (el) {
+          var v = c[el.getAttribute("data-content")];
+          if (v == null || v === "") return;
+          if (el.getAttribute("data-format") === "break-dot") {
+            el.innerHTML = "";
+            String(v).split("·").forEach(function (part, i) {
+              if (i) el.appendChild(document.createElement("br"));
+              el.appendChild(document.createTextNode(part.trim()));
+            });
+          } else if (el.getAttribute("data-content") === "about_paragraph1") {
+            // 비전 문구가 있으면 강조 표시를 유지합니다.
+            var phrase = "‘하나님의 말씀으로 세상을 변혁하는 교회’";
+            var idx = String(v).indexOf(phrase);
+            if (idx >= 0) {
+              el.innerHTML = "";
+              el.appendChild(document.createTextNode(String(v).slice(0, idx)));
+              var s = document.createElement("span"); s.className = "vision"; s.textContent = phrase;
+              el.appendChild(s);
+              el.appendChild(document.createTextNode(String(v).slice(idx + phrase.length)));
+            } else { el.textContent = v; }
+          } else {
+            el.textContent = v;
+          }
+          if (el.hasAttribute("data-mailto")) el.setAttribute("href", "mailto:" + v);
+        });
+        if (c.youtube_url) {
+          var link = document.getElementById("youtube-channel-link");
+          if (link) link.setAttribute("href", c.youtube_url);
+        }
+        if (c.pastor_photo) {
+          var slot = document.getElementById("pastor-photo-slot");
+          if (slot) {
+            slot.classList.add("has-photo");
+            slot.innerHTML = "";
+            var img = document.createElement("img");
+            img.src = c.pastor_photo;
+            img.alt = (c.pastor_name_title || "목회자") + " 사진";
+            slot.appendChild(img);
+          }
+        }
+        var vid = youtubeId(c.youtube_video_url);
+        if (vid) {
+          var frame = document.getElementById("intro-video-frame");
+          if (frame) {
+            frame.classList.add("has-video");
+            frame.removeAttribute("role");
+            frame.innerHTML = "";
+            var iframe = document.createElement("iframe");
+            iframe.src = "https://www.youtube-nocookie.com/embed/" + vid;
+            iframe.title = "목양중앙교회 소개 영상";
+            iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+            iframe.allowFullscreen = true;
+            iframe.loading = "lazy";
+            frame.appendChild(iframe);
+          }
+        }
+      })
+      .catch(function () { /* 기본 내용 유지 */ });
+  })();
+</script>
+</body>
+</html>
