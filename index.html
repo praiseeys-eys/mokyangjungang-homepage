@@ -257,6 +257,24 @@
   .photo-slot.has-photo img{width:100%;height:100%;object-fit:cover;display:block}
   .video-frame.has-video{border-style:solid;padding:0;overflow:hidden;background:#000}
   .video-frame.has-video iframe{width:100%;height:100%;border:0;display:block}
+
+  /* 교회 활동 갤러리 */
+  .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .gallery-item{margin:0;background:#fff;border:1px solid var(--line,#e3e9ef);border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(18,42,66,.06)}
+  .gallery-item button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+  .gallery-item img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .35s}
+  .gallery-item button:hover img{transform:scale(1.03)}
+  .gallery-item figcaption{padding:14px 18px;color:var(--muted,#667085);font-size:.93rem;line-height:1.6}
+  .gallery-empty{text-align:center;color:var(--muted,#667085);padding:8px 0 4px}
+  .lightbox{position:fixed;inset:0;z-index:100;background:rgba(10,22,36,.92);display:none;align-items:center;justify-content:center;padding:28px}
+  .lightbox.open{display:flex}
+  .lightbox figure{margin:0;max-width:min(1100px,100%);text-align:center}
+  .lightbox img{max-width:100%;max-height:82vh;border-radius:14px;display:block;margin:0 auto}
+  .lightbox figcaption{color:#dbe6f0;margin-top:14px;font-size:.95rem}
+  .lightbox-close{position:absolute;top:18px;right:22px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1.35rem;cursor:pointer;line-height:1}
+  .lightbox-close:hover{background:rgba(255,255,255,.28)}
+  @media (max-width:920px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:640px){.gallery-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -455,6 +473,19 @@
     </div>
   </section>
 
+
+  <section class="block" id="gallery" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule" aria-hidden="true"></div>
+        <h2>교회 활동</h2>
+        <p>함께 예배하고 섬기는 교회 활동 사진입니다.</p>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <p class="gallery-empty" id="gallery-empty" hidden>활동 사진이 곧 올라옵니다.</p>
+    </div>
+  </section>
+
   <section class="block" id="visit">
     <div class="wrap">
       <div class="sec-head">
@@ -521,6 +552,14 @@
     </div>
   </div>
 </footer>
+
+<div class="lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="활동 사진 크게 보기">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="닫기">×</button>
+  <figure>
+    <img id="lightbox-img" src="" alt="">
+    <figcaption id="lightbox-caption"></figcaption>
+  </figure>
+</div>
 
 <script>
   (function () {
@@ -611,6 +650,38 @@
             iframe.loading = "lazy";
             frame.appendChild(iframe);
           }
+        }
+
+        // 교회 활동 갤러리
+        var gallerySection = document.getElementById("gallery");
+        var galleryGrid = document.getElementById("gallery-grid");
+        var photos = Array.isArray(c.gallery_photos) ? c.gallery_photos.filter(function (p) { return p && p.image; }) : [];
+        if (gallerySection && galleryGrid && photos.length) {
+          gallerySection.hidden = false;
+          var lb = document.getElementById("gallery-lightbox");
+          var lbImg = document.getElementById("lightbox-img");
+          var lbCap = document.getElementById("lightbox-caption");
+          function closeLightbox() { lb.classList.remove("open"); lbImg.removeAttribute("src"); document.body.style.overflow = ""; }
+          document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+          lb.addEventListener("click", function (e) { if (e.target === lb) closeLightbox(); });
+          document.addEventListener("keydown", function (e) { if (e.key === "Escape" && lb.classList.contains("open")) closeLightbox(); });
+          photos.forEach(function (p) {
+            var fig = document.createElement("figure"); fig.className = "gallery-item";
+            var btn = document.createElement("button"); btn.type = "button";
+            btn.setAttribute("aria-label", (p.caption || "교회 활동 사진") + " 크게 보기");
+            var im = document.createElement("img");
+            im.src = p.image; im.alt = p.caption || "교회 활동 사진"; im.loading = "lazy";
+            btn.appendChild(im); fig.appendChild(btn);
+            if (p.caption) {
+              var cap = document.createElement("figcaption"); cap.textContent = p.caption; fig.appendChild(cap);
+            }
+            btn.addEventListener("click", function () {
+              lbImg.src = p.image; lbImg.alt = p.caption || "교회 활동 사진";
+              lbCap.textContent = p.caption || "";
+              lb.classList.add("open"); document.body.style.overflow = "hidden";
+            });
+            galleryGrid.appendChild(fig);
+          });
         }
       })
       .catch(function () { /* 기본 내용 유지 */ });
