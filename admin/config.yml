@@ -41,3 +41,11 @@ collections:
           - { label: "유튜브 채널 주소", name: "youtube_url", widget: "string", hint: "예: https://www.youtube.com/@mokyangjungang" }
           - { label: "소개 영상 유튜브 주소", name: "youtube_video_url", widget: "string", required: false, hint: "소개 영상을 유튜브에 올린 뒤 그 영상 주소를 붙여 넣으세요. 비워 두면 영상 자리가 표시됩니다." }
           - { label: "주차 안내", name: "parking", widget: "string", hint: "예: 주차 가능" }
+          - label: "교회 활동 사진"
+            name: "gallery_photos"
+            widget: "list"
+            required: false
+            hint: "사진을 추가하면 홈페이지 '교회 활동' 칸에 나타납니다. 10~20장 정도가 적당합니다."
+            fields:
+              - { label: "사진", name: "image", widget: "image" }
+              - { label: "사진 설명", name: "caption", widget: "string", required: false }
