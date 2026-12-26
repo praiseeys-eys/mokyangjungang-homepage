@@ -130,7 +130,7 @@
   .verse-card::after{content:"";position:absolute;right:-90px;top:-90px;width:230px;height:230px;border-radius:50%;border:1px solid rgba(255,255,255,.14)}
   .verse-card::before{content:"";width:36px;height:2px;background:var(--gold-soft);border-radius:2px}
   .verse-card .v-label{font-size:.8rem;font-weight:700;letter-spacing:.24em;color:var(--gold-soft)}
-  .verse-card blockquote{margin:0;font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.15rem);font-weight:700;line-height:1.55;letter-spacing:-.01em}
+  .verse-card{display:flex;flex-direction:column;justify-content:center}.verse-card blockquote{margin:0;font-family:var(--serif);font-size:clamp(2.15rem,4vw,2.75rem);font-weight:700;line-height:1.5;letter-spacing:-.01em;text-wrap:balance}
   .verse-card cite{font-style:normal;color:#b9c9d8;font-weight:600;font-size:.94rem;letter-spacing:.02em}
 
   .pastor{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:44px 42px}
@@ -511,11 +511,11 @@
             <span class="value" data-content="parking">주차 가능</span>
           </div>
         </div>
-        <div class="map-box">
-          <div>
-            <div class="pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+        <div class="map-box" style="padding:0;overflow:hidden">
+          <iframe title="목양중앙교회 지도" src="https://www.google.com/maps?q=37.53694,126.84861&z=16&output=embed" style="width:100%;height:300px;border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <div style="padding:16px;text-align:center">
             <p><span class="addr" data-content="address">서울시 강서구 초록마을로 144</span>목양중앙교회는 이곳에 있습니다. 주차 가능합니다.</p>
-            <p style="margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%8B%9C%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EC%B4%88%EB%A1%9D%EB%A7%88%EC%9D%84%EB%A1%9C%20144" target="_blank" rel="noopener" style="display:inline-block;padding:9px 18px;border-radius:999px;background:#123a5c;color:#fff;text-decoration:none;font-weight:700;font-size:14px">네이버 지도에서 보기</a><a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%EC%8B%9C%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EC%B4%88%EB%A1%9D%EB%A7%88%EC%9D%84%EB%A1%9C%20144" target="_blank" rel="noopener" style="display:inline-block;padding:9px 18px;border-radius:999px;border:1px solid #123a5c;color:#123a5c;text-decoration:none;font-weight:700;font-size:14px;background:#fff">카카오맵에서 보기</a></p>
+            <p style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%8B%9C%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EC%B4%88%EB%A1%9D%EB%A7%88%EC%9D%84%EB%A1%9C%20144" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;padding:9px 18px;border-radius:999px;background:#123a5c;color:#fff;text-decoration:none;font-weight:700;font-size:14px"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>네이버 지도</a><a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%EC%8B%9C%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EC%B4%88%EB%A1%9D%EB%A7%88%EC%9D%84%EB%A1%9C%20144" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;padding:9px 18px;border-radius:999px;background:#123a5c;color:#fff;text-decoration:none;font-weight:700;font-size:14px"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>카카오맵</a></p>
           </div>
         </div>
       </div>
