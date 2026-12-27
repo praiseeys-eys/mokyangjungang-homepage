@@ -263,6 +263,16 @@
   .video-frame.has-video iframe{width:100%;height:100%;border:0;display:block}
   .video-frame.has-video video{width:100%;height:100%;border:0;display:block;background:#000;object-fit:contain}
 
+  /* 펼치기 버튼 */
+  .acc-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;background:none;border:0;padding:0;color:inherit;text-align:left;cursor:pointer;font:inherit}
+  .acc-toggle .chev{flex:none;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--navy);transition:transform .3s;background:#fff}
+  .open>.acc-toggle .chev,.open .acc-toggle .chev{transform:rotate(180deg)}
+  .acc-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+  .open .acc-wrap{grid-template-rows:1fr}
+  .acc-wrap>div{overflow:hidden;min-height:0}
+  .more-btn{display:flex;margin:22px auto 0;align-items:center;gap:8px;padding:11px 24px;border-radius:999px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;font-size:.95rem;cursor:pointer;font-family:inherit}
+  .more-btn .chev{display:grid;place-items:center;transition:transform .3s}
+  .open .more-btn .chev{transform:rotate(180deg)}
   /* 교회 활동 갤러리 */
   .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   .gallery-item{margin:0;background:#fff;border:1px solid var(--line,#e3e9ef);border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(18,42,66,.06)}
@@ -270,6 +280,7 @@
   .gallery-item img{width:100%;height:auto;object-fit:contain;display:block;background:#f4f6f8;transition:transform .35s}
   .gallery-item button:hover img{transform:scale(1.03)}
   .gallery-item figcaption{padding:14px 18px;color:var(--muted,#667085);font-size:.93rem;line-height:1.6}
+  .gallery-grid:not(.open) .gallery-item:nth-child(n+2){display:none}
   .gallery-empty{text-align:center;color:var(--muted,#667085);padding:8px 0 4px}
   .lightbox{position:fixed;inset:0;z-index:100;background:rgba(10,22,36,.92);display:none;align-items:center;justify-content:center;padding:28px}
   .lightbox.open{display:flex}
@@ -463,12 +474,17 @@
       </div>
 
       <div class="staff-block" id="staff-block" hidden>
-        <div class="staff-head">
+        <button type="button" class="acc-toggle" id="staff-toggle" aria-expanded="false">
+        <span class="staff-head">
           <span class="icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M2.8 20c.8-3.2 3.1-4.9 6.2-4.9s5.4 1.7 6.2 4.9"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.4 15.2c2.4.2 4.1 1.8 4.8 4.8"/></svg></span>
           <h3>섬기는 사람들</h3>
-        </div>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="acc-wrap"><div>
         <p class="staff-sub">말씀과 사랑으로 교회를 섬기는 분들입니다.</p>
         <div class="staff-grid" id="staff-grid"></div>
+        </div></div>
       </div>
 
       <div class="video-slot" id="intro-video-slot" hidden>
@@ -559,6 +575,7 @@
         <p>함께 예배하고 섬기는 교회 활동 사진입니다.</p>
       </div>
       <div class="gallery-grid" id="gallery-grid"></div>
+      <button type="button" class="more-btn" id="gallery-more" aria-expanded="false" hidden>사진 더 보기 <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
       <p class="gallery-empty" id="gallery-empty" hidden>활동 사진이 곧 올라옵니다.</p>
     </div>
   </section>
@@ -921,5 +938,12 @@
   })();
 </script>
 <script>document.getElementById("vision-toggle").addEventListener("click",function(){var b=document.getElementById("vision-block");var open=b.classList.toggle("open");this.setAttribute("aria-expanded",open?"true":"false");});</script>
+<script>
+document.getElementById("staff-toggle").addEventListener("click",function(){var b=document.getElementById("staff-block");var o=b.classList.toggle("open");this.setAttribute("aria-expanded",o?"true":"false");});
+(function(){var grid=document.getElementById("gallery-grid");var btn=document.getElementById("gallery-more");
+function sync(){btn.hidden=grid.children.length<2;}
+new MutationObserver(sync).observe(grid,{childList:true});sync();
+btn.addEventListener("click",function(){var o=grid.classList.toggle("open");document.getElementById("gallery").classList.toggle("open",o);this.setAttribute("aria-expanded",o?"true":"false");this.firstChild.textContent=o?"사진 접기 ":"사진 더 보기 ";});})();
+</script>
 </body>
 </html>
