@@ -189,6 +189,8 @@
   .info-row .label{display:flex;align-items:center;gap:13px;font-weight:700;letter-spacing:-.01em}
   .info-row .label .icon-circle{width:42px;height:42px}
   .info-row .label .icon-circle svg{width:19px;height:19px}
+  .info-row.stacked{flex-direction:column;align-items:flex-start;gap:8px}
+  .info-row.stacked .value{padding-left:55px}
   .info-row .label small{display:block;color:var(--faint);font-weight:500;font-size:.84rem;margin-top:3px}
   .map-box{border:1px dashed #c3d0dc;border-radius:var(--radius);background:var(--navy-tint);
     min-height:300px;display:grid;place-items:center;text-align:center;padding:36px}
@@ -593,7 +595,7 @@
       </div>
       <div class="visit-grid">
         <div class="panel">
-          <div class="info-row">
+          <div class="info-row stacked">
             <span class="label"><span class="icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
             <span>교회 주소</span></span>
             <span class="value" data-content="address">서울시 강서구 초록마을로 144</span>
@@ -603,7 +605,7 @@
             <span>이메일<small>궁금한 점은 메일로 문의해 주세요</small></span></span>
             <a class="value" data-content="email" data-mailto="1" href="mailto:praise_eys@hanmail.net">praise_eys@hanmail.net</a>
           </div>
-          <div class="info-row">
+          <div class="info-row stacked">
             <span class="label"><span class="icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16 6.5 8.5A2 2 0 0 1 8.5 7h7a2 2 0 0 1 2 1.5L19 16"/><path d="M4 16h16v4h-2.5v-1.5h-11V20H4Z"/><circle cx="7.5" cy="13.5" r=".6" fill="currentColor"/><circle cx="16.5" cy="13.5" r=".6" fill="currentColor"/></svg></span>
             <span>주차 안내<small>차로 오시는 분을 위한 주차 안내입니다</small></span></span>
             <span class="value" data-content="parking">주차 가능</span>
