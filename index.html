@@ -990,8 +990,8 @@
 document.getElementById("staff-toggle").addEventListener("click",function(){var b=document.getElementById("staff-block");var o=b.classList.toggle("open");this.setAttribute("aria-expanded",o?"true":"false");});
 (function(){var grid=document.getElementById("gallery-grid");
 function step(){var item=grid.querySelector(".gallery-item");return item?item.offsetWidth+22:grid.clientWidth;}
-document.getElementById("gallery-prev").addEventListener("click",function(){grid.scrollBy({left:-step(),behavior:"smooth"});});
-document.getElementById("gallery-next").addEventListener("click",function(){grid.scrollBy({left:step(),behavior:"smooth"});});
+document.getElementById("gallery-prev").addEventListener("click",function(){if(grid.scrollLeft<=4){grid.scrollTo({left:grid.scrollWidth,behavior:"smooth"});}else{grid.scrollBy({left:-step(),behavior:"smooth"});}});
+document.getElementById("gallery-next").addEventListener("click",function(){if(grid.scrollLeft+grid.clientWidth>=grid.scrollWidth-4){grid.scrollTo({left:0,behavior:"smooth"});}else{grid.scrollBy({left:step(),behavior:"smooth"});}});
 var all=document.getElementById("gallery-all");
 all.addEventListener("click",function(){var o=grid.classList.toggle("all");this.setAttribute("aria-expanded",o?"true":"false");this.textContent=o?"접기 −":"전체보기 +";});})();
 </script>
