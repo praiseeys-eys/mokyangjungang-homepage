@@ -79,6 +79,11 @@ collections:
             required: false
             hint: "최근 설교를 추가하면 '설교 말씀과 공지' 아래에 카드로 나옵니다. 최신 설교를 맨 위에 두세요. 비워 두면 목록이 보이지 않습니다."
             fields:
+              - label: "설교 구분"
+                name: "category"
+                widget: "select"
+                options: ["주일설교", "금요기도회 설교", "특별설교"]
+                default: "주일설교"
               - { label: "설교 제목", name: "title", widget: "string", hint: "예: 보라 새 것이 되었도다" }
               - { label: "본문", name: "text", widget: "string", required: false, hint: "예: 고린도후서 5:17" }
               - { label: "날짜", name: "date", widget: "string", required: false, hint: "예: 2027년 1월 3일 주일예배" }
