@@ -150,10 +150,5 @@
       "caption": "권사은퇴식"
     }
   ],
-  "departments": [
-    {
-      "name": "다음세대",
-      "photo": "/images/kakaotalk_20261221_121744263_05.jpg"
-    }
-  ]
+  "departments": []
 }
