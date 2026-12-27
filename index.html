@@ -390,6 +390,21 @@
   .sermon-empty{color:var(--muted);padding-bottom:20px;margin:0}
   @media (max-width:920px){.sermon-group-cards{grid-template-columns:1fr 1fr}}
   @media (max-width:640px){.sermon-group-cards{grid-template-columns:1fr}}
+
+  .dept-block{padding:54px 0;border-top:1px solid var(--line)}
+  .dept-block:first-child{border-top:0;padding-top:10px}
+  .dept-name{margin:0 0 34px;font-size:clamp(1.9rem,4vw,2.6rem);letter-spacing:-.03em}
+  .dept-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .dept-photo{width:100%;border-radius:18px;display:block;margin-bottom:30px;object-fit:cover;max-height:380px}
+  .dept-theme{margin:0;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.28;letter-spacing:-.03em;font-weight:800;word-break:keep-all}
+  .dept-verse{margin-top:26px;color:var(--muted);line-height:1.8;font-size:1.02rem;white-space:pre-line}
+  .dept-info h3{margin:0;padding-bottom:16px;border-bottom:2px solid var(--ink);font-size:1.15rem}
+  .dept-info h3 span{color:#7d927f}
+  .dept-row{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .dept-row .k{color:var(--faint);font-size:.9rem;font-weight:600}
+  .dept-row .v{font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
+  .dept-row .v.plain{font-size:1rem;font-weight:500;line-height:1.7}
+  @media (max-width:920px){.dept-grid{grid-template-columns:1fr;gap:34px}}
 </style>
 </head>
 <body>
@@ -643,6 +658,12 @@
         <button type="button" class="gallery-arrow next" id="gallery-next" aria-label="다음 사진"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
       </div>
       <p class="gallery-empty" id="gallery-empty" hidden>활동 사진이 곧 올라옵니다.</p>
+    </div>
+  </section>
+
+  <section class="block" id="departments" hidden>
+    <div class="wrap">
+      <div id="dept-list"></div>
     </div>
   </section>
 
@@ -1086,6 +1107,34 @@ document.getElementById("gallery-prev").addEventListener("click",function(e){e.s
 document.getElementById("gallery-all").addEventListener("click",function(){setTimeout(function(){if(grid.classList.contains("all")){grid.style.transform="";grid.parentElement.style.overflow="";}else{grid.parentElement.style.overflow="hidden";idx=0;go(false);}},0);});
 window.addEventListener("resize",function(){if(ready&&!grid.classList.contains("all"))go(false);});
 })();
+</script>
+<script>
+fetch("data/content.json").then(function(r){return r.json();}).then(function(c){
+  var list=(Array.isArray(c.departments)?c.departments:[]).filter(function(x){return x&&x.name;});
+  if(!list.length)return;
+  var box=document.getElementById("dept-list");
+  list.forEach(function(x){
+    var sec=document.createElement("div");sec.className="dept-block";
+    var name=document.createElement("h2");name.className="dept-name";name.textContent=x.name;sec.appendChild(name);
+    var grid=document.createElement("div");grid.className="dept-grid";
+    var left=document.createElement("div");
+    if(x.photo){var im=document.createElement("img");im.className="dept-photo";im.src=x.photo;im.alt=x.name+" 사진";left.appendChild(im);}
+    if(x.theme){var th=document.createElement("p");th.className="dept-theme";th.textContent=x.theme;left.appendChild(th);}
+    if(x.verse){var v=document.createElement("p");v.className="dept-verse";v.textContent=x.verse;left.appendChild(v);}
+    grid.appendChild(left);
+    var info=document.createElement("div");info.className="dept-info";
+    var h=document.createElement("h3");var sp=document.createElement("span");sp.textContent=x.name;h.appendChild(sp);h.appendChild(document.createTextNode(" 예배 안내"));info.appendChild(h);
+    [["예배 시간",x.time],["장소",x.place],["교역자",x.pastor],["교사",x.teachers]].forEach(function(pair){
+      if(!pair[1])return;
+      var row=document.createElement("div");row.className="dept-row";
+      var k=document.createElement("span");k.className="k";k.textContent=pair[0];row.appendChild(k);
+      var val=document.createElement("span");val.className="v"+(pair[0]==="교사"?" plain":"");val.textContent=pair[1];row.appendChild(val);
+      info.appendChild(row);
+    });
+    grid.appendChild(info);sec.appendChild(grid);box.appendChild(sec);
+  });
+  document.getElementById("departments").hidden=false;
+}).catch(function(){});
 </script>
 </body>
 </html>
