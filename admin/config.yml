@@ -112,3 +112,17 @@ collections:
             fields:
               - { label: "사진", name: "image", widget: "image" }
               - { label: "사진 설명", name: "caption", widget: "string", required: false }
+          - label: "부서 소개"
+            name: "departments"
+            widget: "list"
+            required: false
+            hint: "부서를 추가하면 갤러리 아래에 부서 소개가 나타납니다. 비워 두면 보이지 않습니다."
+            fields:
+              - { label: "부서 이름", name: "name", widget: "string", hint: "예: 유초등부, 청년부" }
+              - { label: "사진", name: "photo", widget: "image", required: false }
+              - { label: "주제", name: "theme", widget: "text", required: false, hint: "예: 하나님의 사랑으로 꿈꾸고, 예수님의 마음으로 자라나는 어린이부" }
+              - { label: "말씀", name: "verse", widget: "text", required: false, hint: "예: 오직 우리 주 곧 구주 예수 그리스도의 은혜와 그를 아는 지식에서 자라 가라 (베드로후서 3장 18절)" }
+              - { label: "예배 시간", name: "time", widget: "string", required: false, hint: "예: 주일 오전 11:00" }
+              - { label: "장소", name: "place", widget: "string", required: false, hint: "예: 4층 본당" }
+              - { label: "교역자", name: "pastor", widget: "string", required: false }
+              - { label: "교사", name: "teachers", widget: "text", required: false, hint: "예: 김호순 부장, 최기홍, 강현자" }
