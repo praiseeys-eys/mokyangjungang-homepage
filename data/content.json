@@ -76,6 +76,15 @@
   "notice_time": "오전 5시 30분",
   "notice_content": "한 해를 은혜로 마무리하고, 새해를 말씀과 기도로 시작합니다.",
   "notices": [],
+  "sermons": [
+    {
+      "title": "예수님을 기다립니다",
+      "text": "빌립보서 3:17-21",
+      "date": "2026.12.27",
+      "preacher": "엄용숙 담임목",
+      "youtube_url": "https://youtu.be/8EkaBf_UI40?si=9zb4RMNLc83ia-xf"
+    }
+  ],
   "address": "서울시 강서구 초록마을로 144",
   "email": "praise_eys@hanmail.net",
   "youtube_url": "https://www.youtube.com/@mokyangjungang",
