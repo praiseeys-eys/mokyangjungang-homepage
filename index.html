@@ -318,6 +318,10 @@
   .staff-name{margin:18px 0 0;font-size:1.08rem;font-weight:800;letter-spacing:-.02em}
   .staff-role{margin:6px 0 0;color:var(--muted);font-size:.92rem;line-height:1.6}
   .notice-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .ad-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:0;padding:20px 22px;color:inherit;text-align:left;cursor:pointer;font:inherit}
+  .ad-toggle h3{margin:0}
+  .ad-toggle .chev{flex:none;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--navy);transition:transform .3s}
+  .ad-card.open .ad-toggle .chev{transform:rotate(180deg)}
   .ads-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .ad-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s}
   .ad-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm);border-color:#d3dde6}
@@ -885,17 +889,25 @@
           if (aSection && aGrid) {
             ads.forEach(function (a) {
               var card = document.createElement("article"); card.className = "ad-card";
+              var btn = document.createElement("button"); btn.type = "button"; btn.className = "ad-toggle"; btn.setAttribute("aria-expanded", "false");
+              var h = document.createElement("h3"); h.textContent = txt(a.title) || "주보 광고"; btn.appendChild(h);
+              var chev = document.createElement("span"); chev.className = "chev"; chev.setAttribute("aria-hidden", "true");
+              chev.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+              btn.appendChild(chev); card.appendChild(btn);
+              var wrap = document.createElement("div"); wrap.className = "acc-wrap";
+              var inner = document.createElement("div");
               if (a.image) {
                 var im = document.createElement("img");
                 im.src = a.image; im.alt = txt(a.title) || "주보 광고 이미지"; im.loading = "lazy";
-                card.appendChild(im);
+                inner.appendChild(im);
               }
               var body = document.createElement("div"); body.className = "ad-body";
-              if (txt(a.title)) {
-                var h = document.createElement("h3"); h.textContent = txt(a.title); body.appendChild(h);
-              }
               if (txt(a.content)) paragraphs(body, a.content);
-              card.appendChild(body);
+              inner.appendChild(body); wrap.appendChild(inner); card.appendChild(wrap);
+              btn.addEventListener("click", function () {
+                var o = card.classList.toggle("open");
+                btn.setAttribute("aria-expanded", o ? "true" : "false");
+              });
               aGrid.appendChild(card);
             });
             aSection.hidden = false;
