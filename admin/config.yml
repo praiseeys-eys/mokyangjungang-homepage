@@ -23,6 +23,13 @@ collections:
         label: "홈페이지 문구 수정"
         file: "data/content.json"
         fields:
+          - label: "첫 화면 사진 (예배 안내 위)"
+            name: "hero_photos"
+            widget: "list"
+            required: false
+            hint: "사진을 넣으면 첫 화면 오른쪽 '목양중앙교회 · 예배 안내' 아래 그림 자리에 사진이 나오고, 5초마다 오른쪽에서 왼쪽으로 넘어갑니다. 비워 두면 기본 그림이 나옵니다."
+            fields:
+              - { label: "사진", name: "image", widget: "image" }
           - { label: "주일예배 시간", name: "sunday_worship_time", widget: "string", hint: "예: 1부 오전 9시 · 2부 오전 11시" }
           - { label: "금요기도회 시간", name: "friday_prayer_time", widget: "string", hint: "예: 저녁 8시" }
           - { label: "새벽기도회 시간", name: "dawn_prayer_time", widget: "string", hint: "예: 새벽 5시 30분 (홈페이지 첫 화면 미리보기에 쓰입니다)" }
