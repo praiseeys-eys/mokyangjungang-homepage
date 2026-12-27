@@ -323,6 +323,14 @@
   .staff-photo img{width:100%;height:100%;object-fit:cover;display:block}
   .staff-name{margin:18px 0 0;font-size:1.08rem;font-weight:800;letter-spacing:-.02em}
   .staff-role{margin:6px 0 0;color:var(--muted);font-size:.92rem;line-height:1.6}
+  .sermon-list{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .sermon-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:8px}
+  .sermon-card .s-date{font-size:.82rem;font-weight:700;color:var(--gold);letter-spacing:.04em}
+  .sermon-card h3{margin:0;font-size:1.08rem;line-height:1.45}
+  .sermon-card .s-text{color:var(--muted);font-size:.93rem}
+  .sermon-card a{margin-top:auto;padding-top:10px;font-weight:700;color:var(--navy)}
+  @media (max-width:920px){.sermon-list{grid-template-columns:1fr 1fr}}
+  @media (max-width:640px){.sermon-list{grid-template-columns:1fr}}
   .notice-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
   .ad-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:0;padding:20px 22px;color:inherit;text-align:left;cursor:pointer;font:inherit}
   .ad-toggle h3{margin:0}
@@ -563,6 +571,7 @@
           <div class="needs"><span class="time" data-content="notice_date">2027년 1월 4일(월)–8일(금)</span><span class="time" data-content="notice_time">오전 5시 30분</span></div>
         </div>
       </div>
+      <div class="sermon-list" id="sermon-list" hidden></div>
     </div>
   </section>
 
@@ -973,6 +982,23 @@ fetch("data/content.json").then(function(r){return r.json();}).then(function(c){
   photos.forEach(function(src){var im=document.createElement("img");im.src=src;im.alt="목양중앙교회 사진";track.appendChild(im);});
   slider.hidden=false;
   if(photos.length>1){var i=0;setInterval(function(){i=(i+1)%photos.length;track.style.transform="translateX(-"+(i*100)+"%)";},5000);}
+}).catch(function(){});
+</script>
+<script>
+fetch("data/content.json").then(function(r){return r.json();}).then(function(c){
+  var list=(Array.isArray(c.sermons)?c.sermons:[]).filter(function(x){return x&&x.title;});
+  if(!list.length)return;
+  var box=document.getElementById("sermon-list");
+  list.forEach(function(x){
+    var card=document.createElement("article");card.className="sermon-card";
+    if(x.date){var d=document.createElement("span");d.className="s-date";d.textContent=x.date;card.appendChild(d);}
+    var h=document.createElement("h3");h.textContent=x.title;card.appendChild(h);
+    var meta=[x.text,x.preacher].filter(Boolean).join(" · ");
+    if(meta){var m=document.createElement("span");m.className="s-text";m.textContent=meta;card.appendChild(m);}
+    if(x.youtube_url){var a=document.createElement("a");a.href=x.youtube_url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="설교 듣기 →";card.appendChild(a);}
+    box.appendChild(card);
+  });
+  box.hidden=false;
 }).catch(function(){});
 </script>
 </body>
