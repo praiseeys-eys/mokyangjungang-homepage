@@ -73,6 +73,17 @@ collections:
               - { label: "제목", name: "title", widget: "string", hint: "예: 신년 특별새벽기도회" }
               - { label: "내용", name: "content", widget: "text", required: false, hint: "빈 줄로 문단을 나눌 수 있습니다." }
               - { label: "날짜·시간", name: "date", widget: "string", required: false, hint: "예: 2027년 1월 4일(월)–8일(금) 오전 5시 30분" }
+          - label: "설교 말씀 목록"
+            name: "sermons"
+            widget: "list"
+            required: false
+            hint: "최근 설교를 추가하면 '설교 말씀과 공지' 아래에 카드로 나옵니다. 최신 설교를 맨 위에 두세요. 비워 두면 목록이 보이지 않습니다."
+            fields:
+              - { label: "설교 제목", name: "title", widget: "string", hint: "예: 보라 새 것이 되었도다" }
+              - { label: "본문", name: "text", widget: "string", required: false, hint: "예: 고린도후서 5:17" }
+              - { label: "날짜", name: "date", widget: "string", required: false, hint: "예: 2027년 1월 3일 주일예배" }
+              - { label: "설교자", name: "preacher", widget: "string", required: false, hint: "예: 엄용숙 담임목사" }
+              - { label: "유튜브 영상 주소", name: "youtube_url", widget: "string", required: false, hint: "그 설교 영상의 유튜브 주소를 붙여 넣으세요." }
           - { label: "교회 주소", name: "address", widget: "string" }
           - { label: "이메일", name: "email", widget: "string" }
           - { label: "유튜브 채널 주소", name: "youtube_url", widget: "string", hint: "예: https://www.youtube.com/@mokyangjungang" }
