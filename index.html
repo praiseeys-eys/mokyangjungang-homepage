@@ -420,7 +420,14 @@
     border-radius:999px;padding:6px 14px;font-size:.8rem;font-weight:700;letter-spacing:.12em;margin-bottom:14px}
   .main-notice h2{margin:0;font-size:clamp(1.9rem,4vw,2.9rem);letter-spacing:-.03em;line-height:1.25;word-break:keep-all}
   .main-notice p{margin:14px 0 0;font-size:1.08rem;line-height:1.75;white-space:pre-line;word-break:keep-all;max-width:44rem}
-  @media (max-width:640px){.main-notice{height:520px}.main-notice .mn-in{padding:0 20px 32px}}
+  @media (max-width:640px){
+    .main-notice{height:420px}
+    .main-notice.has-photo{height:auto}
+    .main-notice.has-photo img{position:static;width:100%;height:auto;object-fit:contain}
+    .main-notice .mn-in{padding:0 20px 24px}
+    .main-notice h2{font-size:1.55rem}
+    .main-notice p{font-size:.98rem;line-height:1.6;margin-top:8px}
+  }
 
   /* 갤러리·부서 하위 화면 */
   body:not([data-view="gallery"]) #gallery{display:none!important}
@@ -1257,6 +1264,7 @@ fetch("data/content.json").then(function(r){return r.json();}).then(function(c){
     if (photo) {
       var im = document.getElementById("main-notice-img");
       im.src = photo; im.alt = title || "메인 공지 사진"; im.hidden = false;
+      sec.classList.add("has-photo");
     }
     if (title) { var h = document.getElementById("main-notice-title"); h.textContent = title; h.hidden = false; }
     if (desc) { var d = document.getElementById("main-notice-desc"); d.textContent = desc; d.hidden = false; }
