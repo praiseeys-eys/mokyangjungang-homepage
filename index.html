@@ -405,6 +405,27 @@
   .dept-row .v{font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
   .dept-row .v.plain{font-size:1rem;font-weight:500;line-height:1.7}
   @media (max-width:920px){.dept-grid{grid-template-columns:1fr;gap:34px}}
+
+  /* 갤러리·부서 하위 화면 */
+  body:not([data-view="gallery"]) #gallery{display:none!important}
+  body:not([data-view="departments"]) #departments{display:none!important}
+  body[data-view="gallery"] main>*:not(#gallery),
+  body[data-view="departments"] main>*:not(#departments){display:none!important}
+  body[data-view="gallery"] #gallery,
+  body[data-view="departments"] #departments{display:block!important}
+  .sub-crumb{display:flex;align-items:center;gap:10px;margin-bottom:34px;color:var(--faint);font-size:.93rem;font-weight:600}
+  .sub-crumb a{color:var(--navy);display:inline-flex;align-items:center;gap:6px;min-height:44px}
+  .sub-crumb a:hover{text-decoration:underline;text-underline-offset:3px}
+  .sub-crumb .sep{color:#c3ccd5}
+  .sub-crumb .here{color:var(--ink)}
+  .sub-empty{text-align:center;color:var(--muted);padding:56px 20px;border:1px dashed var(--line);border-radius:var(--radius);background:var(--navy-tint);font-size:1.02rem}
+  .dept-head{margin-bottom:8px}
+  .dept-head h2{margin:0;font-size:clamp(2rem,4vw,2.7rem);letter-spacing:-.03em}
+  .dept-head p{margin:12px 0 0;color:var(--muted);font-size:1.02rem}
+  @media (max-width:640px){
+    nav{max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    nav::-webkit-scrollbar{display:none}
+  }
 </style>
 </head>
 <body>
@@ -427,6 +448,8 @@
       <a href="#worship" data-nav="worship">예배 안내</a>
       <a href="#sermon" data-nav="sermon">설교 말씀</a>
       <a href="#notice" data-nav="notice">공지</a>
+      <a href="#gallery" data-view-link="gallery">갤러리</a>
+      <a href="#departments" data-view-link="departments">부서</a>
       <a href="#visit" data-nav="visit">오시는 길</a>
     </nav>
   </div>
@@ -648,6 +671,7 @@
 
   <section class="block" id="gallery" hidden>
     <div class="wrap">
+      <div class="sub-crumb"><a href="#top">← 홈으로</a><span class="sep" aria-hidden="true">/</span><span class="here" aria-current="page">갤러리</span></div>
       <div class="gallery-head">
         <div><h2>갤러리</h2><span class="g-sub">믿음의 주요 또 온전하게 하시는 이인 예수를 바라보자</span></div>
         <button type="button" class="gallery-all" id="gallery-all" aria-expanded="false">전체보기 +</button>
@@ -658,12 +682,16 @@
         <button type="button" class="gallery-arrow next" id="gallery-next" aria-label="다음 사진"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
       </div>
       <p class="gallery-empty" id="gallery-empty" hidden>활동 사진이 곧 올라옵니다.</p>
+      <p class="sub-empty" id="gallery-sub-empty" hidden>아직 올라온 사진이 없습니다. 관리자 화면에서 사진을 올리면 이곳에 나타납니다.</p>
     </div>
   </section>
 
   <section class="block" id="departments" hidden>
     <div class="wrap">
+      <div class="sub-crumb"><a href="#top">← 홈으로</a><span class="sep" aria-hidden="true">/</span><span class="here" aria-current="page">부서</span></div>
+      <div class="dept-head"><h2>부서</h2><p>목양중앙교회 부서를 소개합니다.</p></div>
       <div id="dept-list"></div>
+      <p class="sub-empty" id="dept-sub-empty" hidden>아직 작성된 부서 소개가 없습니다. 관리자 화면에서 부서를 작성하면 이곳에 나타납니다.</p>
     </div>
   </section>
 
@@ -725,7 +753,7 @@
         <p>“보라 새 것이 되었도다” · 고린도후서 5장 17절<br>말씀 안에서 회복되고, 함께 다시 세워져 가는 공동체</p>
       </div>
       <nav class="f-links" aria-label="하단 메뉴">
-        <a href="#about">교회 소개</a><a href="#worship">예배 안내</a><a href="#sermon">설교 말씀</a><a href="#notice">공지</a><a href="#visit">오시는 길</a>
+        <a href="#about">교회 소개</a><a href="#worship">예배 안내</a><a href="#sermon">설교 말씀</a><a href="#notice">공지</a><a href="#gallery">갤러리</a><a href="#departments">부서</a><a href="#visit">오시는 길</a>
       </nav>
     </div>
     <div class="f-bottom">
@@ -754,6 +782,7 @@
     var header = document.querySelector("header");
     function onScroll() {
       if (header) header.classList.toggle("scrolled", window.scrollY > 8);
+      if (document.body.getAttribute("data-view")) return;
       var pos = window.scrollY + 160;
       var current = null;
       sections.forEach(function (s) { if (s.el.offsetTop <= pos) current = s; });
@@ -1135,6 +1164,62 @@ fetch("data/content.json").then(function(r){return r.json();}).then(function(c){
   });
   document.getElementById("departments").hidden=false;
 }).catch(function(){});
+</script>
+<script>
+  // 갤러리·부서는 하위 화면으로 엽니다. (#gallery / #departments)
+  (function () {
+    var titles = { gallery: "갤러리 | 목양중앙교회", departments: "부서 | 목양중앙교회" };
+    var homeTitle = "목양중앙교회";
+    function syncEmpty(view) {
+      if (view === "gallery") {
+        var grid = document.getElementById("gallery-grid");
+        var empty = document.getElementById("gallery-sub-empty");
+        if (empty) empty.hidden = !!(grid && grid.children.length);
+      }
+      if (view === "departments") {
+        var list = document.getElementById("dept-list");
+        var dempty = document.getElementById("dept-sub-empty");
+        if (dempty) dempty.hidden = !!(list && list.children.length);
+      }
+    }
+    function applyView(scroll) {
+      var hash = (location.hash || "").replace("#", "");
+      var view = (hash === "gallery" || hash === "departments") ? hash : "";
+      if (view) {
+        document.body.setAttribute("data-view", view);
+        document.title = titles[view];
+        syncEmpty(view);
+        if (scroll) window.scrollTo(0, 0);
+        // 숨겨져 있던 갤러리 너비를 다시 재도록 알립니다.
+        requestAnimationFrame(function () { window.dispatchEvent(new Event("resize")); syncEmpty(view); });
+      } else {
+        document.body.removeAttribute("data-view");
+        document.title = homeTitle;
+        if (scroll && hash && hash !== "top") {
+          var el = document.getElementById(hash);
+          if (el) requestAnimationFrame(function () { el.scrollIntoView(); });
+        } else if (scroll && hash === "top") {
+          window.scrollTo(0, 0);
+        }
+      }
+      document.querySelectorAll("header nav a").forEach(function (a) {
+        var isView = a.getAttribute("data-view-link") === view && !!view;
+        a.classList.toggle("active", isView);
+        if (isView) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      });
+    }
+    // 내용이 늦게 채워져도 빈 안내가 사라지도록 지켜봅니다.
+    ["gallery-grid", "dept-list"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) new MutationObserver(function () {
+        var v = document.body.getAttribute("data-view");
+        if (v) syncEmpty(v);
+      }).observe(el, { childList: true });
+    });
+    window.addEventListener("hashchange", function () { applyView(true); });
+    applyView(false);
+    if (document.body.getAttribute("data-view")) window.scrollTo(0, 0);
+  })();
 </script>
 </body>
 </html>
