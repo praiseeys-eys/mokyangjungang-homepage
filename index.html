@@ -1111,7 +1111,22 @@ fetch("data/content.json").then(function(r){return r.json();}).then(function(c){
   var slider=document.getElementById("hero-slider"), track=document.getElementById("hero-track");
   photos.forEach(function(src){var im=document.createElement("img");im.src=src;im.alt="목양중앙교회 사진";track.appendChild(im);});
   slider.hidden=false;
-  if(photos.length>1){var i=0;setInterval(function(){i=(i+1)%photos.length;track.style.transform="translateX(-"+(i*100)+"%)";},5000);}
+  if(photos.length>1){
+    var clone=document.createElement("img");clone.src=photos[0];clone.alt="";clone.setAttribute("aria-hidden","true");track.appendChild(clone);
+    var i=0;
+    setInterval(function(){
+      i++;
+      track.style.transition="transform .8s ease";
+      track.style.transform="translateX(-"+(i*100)+"%)";
+      if(i===photos.length){
+        setTimeout(function(){
+          track.style.transition="none";
+          i=0;
+          track.style.transform="translateX(0)";
+        },850);
+      }
+    },5000);
+  }
 }).catch(function(){});
 </script>
 <script>
