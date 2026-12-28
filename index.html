@@ -110,13 +110,15 @@
 
   .core{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
   .core-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 26px;
-    display:flex;flex-direction:column;gap:7px;transition:transform .25s,box-shadow .25s,border-color .25s}
+    display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;row-gap:7px;
+    transition:transform .25s,box-shadow .25s,border-color .25s}
+  .core-card p,.core-card .more{grid-column:1/-1}
   .core-card .icon-circle{width:38px;height:38px}
   .core-card .icon-circle svg{width:19px;height:19px}
   .core-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm);border-color:#d3dde6}
   .icon-circle{width:52px;height:52px;border-radius:50%;background:var(--navy-soft);color:var(--navy);display:grid;place-items:center;flex:0 0 auto}
   .icon-circle svg{width:24px;height:24px}
-  .core-card h3{margin:2px 0 0;font-size:1.12rem;font-weight:800;letter-spacing:-.025em}
+  .core-card h3{margin:0;font-size:1.12rem;font-weight:800;letter-spacing:-.025em}
   .core-card p{margin:0;color:var(--muted);line-height:1.5;font-size:.92rem;flex:1;word-break:keep-all}
   .core-card .more{font-weight:700;font-size:.9rem;color:var(--navy);display:inline-flex;align-items:center;gap:6px;margin-top:0}
   .core-card .more svg{width:15px;height:15px;transition:transform .25s}
