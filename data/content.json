@@ -150,5 +150,18 @@
       "caption": "권사은퇴식"
     }
   ],
-  "departments": []
+  "departments": [
+    {
+      "name": "청년부",
+      "photo": "/images/kakaotalk_20261221_121744263_12.jpg",
+      "time": "주일 오후 1시 ",
+      "place": "3층 교육부실"
+    },
+    {
+      "name": "청소년부",
+      "photo": "/images/청소년부.png",
+      "time": "",
+      "theme": "부흥이 시작되었어요!"
+    }
+  ]
 }
