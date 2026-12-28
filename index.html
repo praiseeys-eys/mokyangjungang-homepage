@@ -109,14 +109,16 @@
   .sec-head .rule{width:40px;height:2px;border-radius:2px;background:var(--gold);margin:0 0 22px}
 
   .core{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-  .core-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:36px 30px;
-    display:flex;flex-direction:column;gap:14px;transition:transform .25s,box-shadow .25s,border-color .25s}
+  .core-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 26px;
+    display:flex;flex-direction:column;gap:7px;transition:transform .25s,box-shadow .25s,border-color .25s}
+  .core-card .icon-circle{width:38px;height:38px}
+  .core-card .icon-circle svg{width:19px;height:19px}
   .core-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm);border-color:#d3dde6}
   .icon-circle{width:52px;height:52px;border-radius:50%;background:var(--navy-soft);color:var(--navy);display:grid;place-items:center;flex:0 0 auto}
   .icon-circle svg{width:24px;height:24px}
-  .core-card h3{margin:4px 0 0;font-size:1.22rem;font-weight:800;letter-spacing:-.025em}
-  .core-card p{margin:0;color:var(--muted);line-height:1.78;font-size:.97rem;flex:1;word-break:keep-all}
-  .core-card .more{font-weight:700;font-size:.93rem;color:var(--navy);display:inline-flex;align-items:center;gap:6px;margin-top:6px}
+  .core-card h3{margin:2px 0 0;font-size:1.12rem;font-weight:800;letter-spacing:-.025em}
+  .core-card p{margin:0;color:var(--muted);line-height:1.5;font-size:.92rem;flex:1;word-break:keep-all}
+  .core-card .more{font-weight:700;font-size:.9rem;color:var(--navy);display:inline-flex;align-items:center;gap:6px;margin-top:0}
   .core-card .more svg{width:15px;height:15px;transition:transform .25s}
   .core-card:hover .more svg{transform:translateX(3px)}
   .core-card .need{align-self:flex-start}
@@ -251,7 +253,7 @@
     .sec-head{margin-bottom:40px}
     section.block{padding:64px 0}
     .panel,.duo-card,.pastor,.video-slot{padding:32px 26px}
-    .core-card{padding:30px 26px}.w-card{padding:20px 22px}
+    .core-card{padding:20px 22px}.w-card{padding:20px 22px}
     .verse-card{padding:36px 30px}
     .pastor-grid{grid-template-columns:1fr;gap:28px}
     .photo-slot{max-width:300px;width:100%;margin:0 auto}
