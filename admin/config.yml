@@ -23,11 +23,18 @@ collections:
         label: "홈페이지 문구 수정"
         file: "data/content.json"
         fields:
-          - label: "메인 공지 사진"
+          - label: "메인 사진 (여러 장)"
+            name: "main_notice_photos"
+            widget: "list"
+            required: false
+            hint: "사진을 여러 장 넣으면 첫 화면 위에 가로로 꽉 차게 나오고, 10초마다 오른쪽에서 왼쪽으로 넘어갑니다. 가로로 넓은 사진이 잘 어울립니다. 사진·제목·설명을 모두 비우면 메인 공지가 보이지 않습니다."
+            fields:
+              - { label: "사진", name: "image", widget: "image" }
+          - label: "메인 공지 사진 (한 장)"
             name: "main_notice_photo"
             widget: "image"
             required: false
-            hint: "사진을 올리면 첫 화면 위에 가로로 꽉 차게 메인 공지가 나타납니다. 가로로 넓은 사진이 잘 어울립니다. 사진·제목·설명을 모두 비우면 메인 공지가 보이지 않습니다."
+            hint: "사진 한 장만 쓸 때 사용합니다. 위 '메인 사진 (여러 장)'에 사진을 넣으면 그 사진들이 먼저 나옵니다."
           - { label: "메인 공지 제목", name: "main_notice_title", widget: "string", required: false, hint: "예: 신년 특별새벽기도회" }
           - { label: "메인 공지 설명", name: "main_notice_description", widget: "text", required: false, hint: "사진 아래쪽에 설명이 나옵니다. 빈 줄로 문단을 나눌 수 있습니다." }
           - label: "첫 화면 사진 (예배 안내 위)"
