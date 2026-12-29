@@ -1,5 +1,13 @@
 {
-  "main_notice_photo": "/images/watchnight-2026-dawn-glow.gif",
+  "main_notice_photos": [
+    {
+      "image": "/images/watchnight-2026-dawn-glow.gif"
+    },
+    {
+      "image": "/images/newyear-dawn-2-watercolor-glow.gif"
+    }
+  ],
+  "main_notice_photo": "",
   "hero_photos": [
     {
       "image": "/images/10_요한복음14_27.png"
@@ -162,7 +170,7 @@
       "image": "/images/kakaotalk_20261221_122142480_08.jpg"
     },
     {
-      "image": "/images/1000026134.gif",
+      "image": "/images/권사은퇴식1.jpg",
       "caption": "권사은퇴식"
     },
     {
