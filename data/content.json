@@ -163,7 +163,15 @@
       "image": "/images/매일성경.png"
     }
   ],
-  "board_posts": [],
+  "board_posts": [
+    {
+      "category": "공지",
+      "hidden": false,
+      "content": "\n\n",
+      "image": "/images/교단로고설명.png",
+      "title": "대한예수교장로회 합동 로고 설명"
+    }
+  ],
   "gallery_photos": [
     {
       "image": "/images/kakaotalk_20261221_121744263_12.jpg"
