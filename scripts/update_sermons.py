@@ -177,6 +177,11 @@ def main():
 
     path = Path(args.content)
     content = json.loads(path.read_text(encoding="utf-8"))
+    # 가장 최근 영상이 이미 목록에 있으면 중복이므로 이번 주는 건너뛰고 다음 주로 미룹니다.
+    if any(video["id"] in (s.get("youtube_url") or "")
+           for s in (content.get("sermons") or [])):
+        print(f"이미 올라간 영상이라 이번 주는 건너뜁니다: {video['title']}")
+        return 0
     before = json.dumps(content, ensure_ascii=False, sort_keys=True)
     entry = update(content, args.category, video)
     after = json.dumps(content, ensure_ascii=False, sort_keys=True)
