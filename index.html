@@ -375,6 +375,7 @@
   #gallery .gallery-grid.all{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}
   #gallery .gallery-item{flex:0 0 calc((100% - 44px)/3);scroll-snap-align:start;margin:0;background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
   #gallery .gallery-grid.all .gallery-item{flex:none}
+  #gallery .gallery-grid.all .gallery-item[aria-hidden="true"]{display:none}
   #gallery .gallery-item button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:16px;overflow:hidden}
   #gallery .gallery-item img{width:100%;height:250px;object-fit:cover;display:block}
   #gallery .gallery-item figcaption{padding:16px 4px 0;text-align:center;color:var(--ink);font-size:1rem}
