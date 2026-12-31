@@ -436,12 +436,15 @@
   body:not([data-view="gallery"]) #gallery{display:none!important}
   body:not([data-view="departments"]) #departments{display:none!important}
   body:not([data-view="board"]) #board{display:none!important}
+  body:not([data-view="mission"]) #mission{display:none!important}
   body[data-view="gallery"] main>*:not(#gallery),
   body[data-view="departments"] main>*:not(#departments),
-  body[data-view="board"] main>*:not(#board){display:none!important}
+  body[data-view="board"] main>*:not(#board),
+  body[data-view="mission"] main>*:not(#mission){display:none!important}
   body[data-view="gallery"] #gallery,
   body[data-view="departments"] #departments,
-  body[data-view="board"] #board{display:block!important}
+  body[data-view="board"] #board,
+  body[data-view="mission"] #mission{display:block!important}
   .board-list{margin-top:30px;border-top:2px solid var(--navy)}
   .board-item{border-bottom:1px solid var(--line);background:#fff}
   .board-toggle{display:flex;align-items:center;gap:14px;width:100%;padding:18px 10px;border:0;background:none;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
@@ -491,6 +494,7 @@
       <a href="#sermon" data-nav="sermon">설교 말씀</a>
       <a href="#notice" data-nav="notice">공지</a>
       <a href="#board" data-view-link="board">게시판</a>
+      <a href="#mission" data-view-link="mission">선교&amp;전도</a>
       <a href="#gallery" data-view-link="gallery">갤러리</a>
       <a href="#departments" data-view-link="departments">부서</a>
       <a href="#visit" data-nav="visit">오시는 길</a>
@@ -756,6 +760,15 @@
     </div>
   </section>
 
+  <section class="block" id="mission" hidden>
+    <div class="wrap">
+      <div class="sub-crumb"><a href="#top">← 홈으로</a><span class="sep" aria-hidden="true">/</span><span class="here" aria-current="page">선교&amp;전도</span></div>
+      <div class="dept-head"><h2>선교&amp;전도</h2><p>선교와 전도 소식을 전합니다.</p></div>
+      <div class="board-list" id="mission-list"></div>
+      <p class="sub-empty" id="mission-sub-empty" hidden>아직 게시된 글이 없습니다.</p>
+    </div>
+  </section>
+
   <section class="block" id="visit">
     <div class="wrap">
       <div class="sec-head">
@@ -814,7 +827,7 @@
         <p>“보라 새 것이 되었도다” · 고린도후서 5장 17절<br>말씀 안에서 회복되고, 함께 다시 세워져 가는 공동체</p>
       </div>
       <nav class="f-links" aria-label="하단 메뉴">
-        <a href="#about">교회 소개</a><a href="#worship">예배 안내</a><a href="#sermon">설교 말씀</a><a href="#notice">공지</a><a href="#board">게시판</a><a href="#gallery">갤러리</a><a href="#departments">부서</a><a href="#visit">오시는 길</a>
+        <a href="#about">교회 소개</a><a href="#worship">예배 안내</a><a href="#sermon">설교 말씀</a><a href="#notice">공지</a><a href="#board">게시판</a><a href="#mission">선교&amp;전도</a><a href="#gallery">갤러리</a><a href="#departments">부서</a><a href="#visit">오시는 길</a>
       </nav>
     </div>
     <div class="f-bottom">
@@ -1094,6 +1107,46 @@
           if (bSec) bSec.hidden = false;
         }
 
+        // 선교&전도 게시판 (관리자만 작성, 숨김 글은 보이지 않음)
+        var posts = Array.isArray(c.mission_posts) ? c.mission_posts.filter(function (n) {
+          return n && !n.hidden && (txt(n.title) || txt(n.content));
+        }) : [];
+        var bList = document.getElementById("mission-list");
+        if (bList) {
+          bList.innerHTML = "";
+          posts.forEach(function (n) {
+            var item = document.createElement("article"); item.className = "board-item";
+            var btn = document.createElement("button"); btn.type = "button"; btn.className = "board-toggle";
+            btn.setAttribute("aria-expanded", "false");
+            var cat = document.createElement("span"); cat.className = "board-cat";
+            cat.textContent = txt(n.category) || "선교"; btn.appendChild(cat);
+            var t = document.createElement("span"); t.className = "board-title";
+            t.textContent = txt(n.title) || "(제목 없음)"; btn.appendChild(t);
+            if (txt(n.date)) {
+              var d = document.createElement("span"); d.className = "board-date";
+              d.textContent = txt(n.date); btn.appendChild(d);
+            }
+            var chev = document.createElement("span"); chev.className = "chev"; chev.setAttribute("aria-hidden", "true");
+            chev.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+            btn.appendChild(chev); item.appendChild(btn);
+            var body = document.createElement("div"); body.className = "board-body";
+            if (n.image) {
+              var im = document.createElement("img");
+              im.src = n.image; im.alt = txt(n.title) || "게시판 이미지"; im.loading = "lazy";
+              body.appendChild(im);
+            }
+            if (txt(n.content)) paragraphs(body, n.content);
+            item.appendChild(body);
+            btn.addEventListener("click", function () {
+              var o = item.classList.toggle("open");
+              btn.setAttribute("aria-expanded", o ? "true" : "false");
+            });
+            bList.appendChild(item);
+          });
+          var bSec = document.getElementById("mission");
+          if (bSec) bSec.hidden = false;
+        }
+
         // 주보 광고 (작성한 경우에만 표시)
         var ads = Array.isArray(c.bulletin_ads) ? c.bulletin_ads.filter(function (a) { return a && (txt(a.title) || txt(a.content) || a.image); }) : [];
         if (ads.length) {
@@ -1284,7 +1337,7 @@ fetch("data/content.json").then(function(r){return r.json();}).then(function(c){
 <script>
   // 갤러리·부서는 하위 화면으로 엽니다. (#gallery / #departments)
   (function () {
-    var titles = { gallery: "갤러리 | 목양중앙교회", departments: "부서 | 목양중앙교회", board: "게시판 | 목양중앙교회" };
+    var titles = { gallery: "갤러리 | 목양중앙교회", departments: "부서 | 목양중앙교회", board: "게시판 | 목양중앙교회", mission: "선교&전도 | 목양중앙교회" };
     var homeTitle = "목양중앙교회";
     function syncEmpty(view) {
       if (view === "gallery") {
@@ -1297,6 +1350,11 @@ fetch("data/content.json").then(function(r){return r.json();}).then(function(c){
         var bempty = document.getElementById("board-sub-empty");
         if (bempty) bempty.hidden = !!(blist && blist.children.length);
       }
+      if (view === "mission") {
+        var mlist = document.getElementById("mission-list");
+        var mempty = document.getElementById("mission-sub-empty");
+        if (mempty) mempty.hidden = !!(mlist && mlist.children.length);
+      }
       if (view === "departments") {
         var list = document.getElementById("dept-list");
         var dempty = document.getElementById("dept-sub-empty");
@@ -1305,7 +1363,7 @@ fetch("data/content.json").then(function(r){return r.json();}).then(function(c){
     }
     function applyView(scroll) {
       var hash = (location.hash || "").replace("#", "");
-      var view = (hash === "gallery" || hash === "departments" || hash === "board") ? hash : "";
+      var view = (hash === "gallery" || hash === "departments" || hash === "board" || hash === "mission") ? hash : "";
       if (view) {
         document.body.setAttribute("data-view", view);
         document.title = titles[view];
@@ -1330,7 +1388,7 @@ fetch("data/content.json").then(function(r){return r.json();}).then(function(c){
       });
     }
     // 내용이 늦게 채워져도 빈 안내가 사라지도록 지켜봅니다.
-    ["gallery-grid", "dept-list", "board-list"].forEach(function (id) {
+    ["gallery-grid", "dept-list", "board-list", "mission-list"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) new MutationObserver(function () {
         var v = document.body.getAttribute("data-view");
