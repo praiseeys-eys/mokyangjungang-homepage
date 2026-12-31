@@ -1,13 +1,13 @@
 {
   "main_notice_photos": [
     {
+      "image": "/images/banner-2027-1344x756.png"
+    },
+    {
       "image": "/images/newyear-dawn-2-watercolor-glow.gif"
     },
     {
       "image": "/images/maeil-main-composed.png"
-    },
-    {
-      "image": "/images/banner-2027-1344x756.png"
     }
   ],
   "main_notice_photo": "",
