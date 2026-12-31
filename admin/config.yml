@@ -133,7 +133,13 @@ collections:
               - { label: "제목", name: "title", widget: "string", hint: "예: 신년 특별새벽기도회 안내" }
               - { label: "날짜", name: "date", widget: "string", required: false, hint: "예: 2027년 1월 4일" }
               - { label: "내용", name: "content", widget: "text", required: false, hint: "빈 줄로 문단을 나눌 수 있습니다." }
-              - { label: "사진", name: "image", widget: "image", required: false, hint: "사진이 있으면 글 안에 함께 나옵니다. 비워 둘 수 있습니다." }
+              - label: "사진 (여러 장 가능)"
+                name: "images"
+                widget: "list"
+                required: false
+                hint: "사진을 여러 장 추가할 수 있습니다. 글 안에 차례로 나옵니다. 비워 둘 수 있습니다."
+                fields:
+                  - { label: "사진", name: "image", widget: "image" }
               - { label: "숨김 (체크하면 홈페이지에 보이지 않음)", name: "hidden", widget: "boolean", required: false, default: false }
           - label: "선교&전도 게시판"
             name: "mission_posts"
@@ -150,7 +156,13 @@ collections:
               - { label: "제목", name: "title", widget: "string", hint: "예: 단기선교 보고" }
               - { label: "날짜", name: "date", widget: "string", required: false, hint: "예: 2027년 1월 4일" }
               - { label: "내용", name: "content", widget: "text", required: false, hint: "빈 줄로 문단을 나눌 수 있습니다." }
-              - { label: "사진", name: "image", widget: "image", required: false, hint: "사진이 있으면 글 안에 함께 나옵니다. 비워 둘 수 있습니다." }
+              - label: "사진 (여러 장 가능)"
+                name: "images"
+                widget: "list"
+                required: false
+                hint: "사진을 여러 장 추가할 수 있습니다. 글 안에 차례로 나옵니다. 비워 둘 수 있습니다."
+                fields:
+                  - { label: "사진", name: "image", widget: "image" }
               - { label: "숨김 (체크하면 홈페이지에 보이지 않음)", name: "hidden", widget: "boolean", required: false, default: false }
           - label: "교회 활동 사진"
             name: "gallery_photos"
