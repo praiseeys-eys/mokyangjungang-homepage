@@ -73,20 +73,6 @@ collections:
               - { label: "사진", name: "photo", widget: "image", required: false, hint: "얼굴이 잘 보이는 사진이 좋습니다. 비워 두면 이름 첫 글자가 나옵니다." }
               - { label: "이름", name: "name", widget: "string", hint: "예: 홍길동" }
               - { label: "직책", name: "role", widget: "string", required: false, hint: "예: 부목사, 교육전도사, 시무장로" }
-          - { label: "공지 제목", name: "notice_title", widget: "string", hint: "예: 신년 특별새벽기도회" }
-          - { label: "공지 날짜", name: "notice_date", widget: "string", hint: "예: 2027년 1월 4일(월)–8일(금)" }
-          - { label: "공지 시간", name: "notice_time", widget: "string", hint: "예: 오전 5시 30분" }
-          - { label: "공지 내용", name: "notice_content", widget: "text" }
-          - label: "설교·공지·교육 목록"
-            name: "notices"
-            widget: "list"
-            required: false
-            hint: "설교 말씀, 공지, 교육·훈련과정을 추가·수정할 수 있습니다. 예를 들어 새가족 교육, 제자훈련, 성경공부 과정도 여기에 넣으세요. 목록을 비워 두면 기존 설교 말씀 카드와 위 공지가 나옵니다."
-            fields:
-              - { label: "구분", name: "category", widget: "string", required: false, hint: "예: 공지, 설교, 교육·훈련 (직접 적을 수 있습니다)" }
-              - { label: "제목", name: "title", widget: "string", hint: "예: 신년 특별새벽기도회" }
-              - { label: "내용", name: "content", widget: "text", required: false, hint: "빈 줄로 문단을 나눌 수 있습니다." }
-              - { label: "날짜·시간", name: "date", widget: "string", required: false, hint: "예: 2027년 1월 4일(월)–8일(금) 오전 5시 30분" }
           - label: "설교 말씀 목록"
             name: "sermons"
             widget: "list"
