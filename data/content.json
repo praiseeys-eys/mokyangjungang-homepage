@@ -178,6 +178,40 @@
       "title": "우리 교회는"
     }
   ],
+  "mission_posts": [
+    {
+      "category": "선교",
+      "hidden": false,
+      "title": "오기영 ㅅㄱㅅ(달랏)",
+      "images": [
+        {
+          "image": "/images/12월-오기영01.jpg"
+        },
+        {
+          "image": "/images/12월-오기영02.jpg"
+        },
+        {
+          "image": "/images/12월-오기영03.jpg"
+        }
+      ]
+    },
+    {
+      "category": "선교",
+      "hidden": false,
+      "title": "태일 선교사(벨기에)",
+      "images": [
+        {
+          "image": "/images/2026년-10월-기도편지_태일선교사_페이지_1.jpg"
+        },
+        {
+          "image": "/images/2026년-10월-기도편지_태일선교사_페이지_2.jpg"
+        },
+        {
+          "image": "/images/2026년-10월-기도편지_태일선교사_페이지_3.jpg"
+        }
+      ]
+    }
+  ],
   "gallery_photos": [
     {
       "image": "/images/kakaotalk_20261221_121744263_12.jpg"
