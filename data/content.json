@@ -96,11 +96,6 @@
       "role": "은퇴장로"
     }
   ],
-  "notice_title": "신년 특별새벽기도회",
-  "notice_date": "2027년 1월 4일(월)–8일(금)",
-  "notice_time": "오전 5시 30분",
-  "notice_content": "한 해를 은혜로 마무리하고, 새해를 말씀과 기도로 시작합니다.",
-  "notices": [],
   "sermons": [
     {
       "category": "금요기도회 설교",
@@ -212,6 +207,30 @@
       ]
     }
   ],
+  "training_posts": [
+    {
+      "category": "양육",
+      "hidden": false,
+      "title": "어? 성경이 읽어지네!",
+      "content": "1기 수료했습니다.",
+      "images": [
+        {
+          "image": "/images/043390264e553382aaaa6e1ff7e0d9b0.jpg"
+        }
+      ]
+    },
+    {
+      "category": "양육",
+      "hidden": false,
+      "title": "웨스트민스터 소요리문답",
+      "images": [
+        {
+          "image": "/images/catechism-afternoon-worship.png"
+        }
+      ],
+      "content": "오후예배 시간에 소요리문답을 한 문항씩 배워가고 있습니다."
+    }
+  ],
   "gallery_photos": [
     {
       "image": "/images/kakaotalk_20261221_121744263_12.jpg"
@@ -298,5 +317,10 @@
       "time": "",
       "theme": "부흥이 시작되었어요!"
     }
-  ]
+  ],
+  "notice_title": "신년 특별새벽기도회",
+  "notice_content": "한 해를 은혜로 마무리하고, 새해를 말씀과 기도로 시작합니다.",
+  "notice_time": "오전 5시 30분",
+  "notice_date": "2027년 1월 4일(월)–8일(금)",
+  "notices": []
 }
