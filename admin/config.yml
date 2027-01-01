@@ -181,6 +181,14 @@ collections:
             fields:
               - { label: "사진", name: "image", widget: "image" }
               - { label: "사진 설명", name: "caption", widget: "string", required: false }
+          - label: "새가족 소개 사진"
+            name: "newfamily_photos"
+            widget: "list"
+            required: false
+            hint: "사진을 추가하면 갤러리 화면 아래 '새가족 소개' 항목에 따로 나타납니다. 비워 두면 보이지 않습니다."
+            fields:
+              - { label: "사진", name: "image", widget: "image" }
+              - { label: "이름·소개", name: "caption", widget: "string", required: false, hint: "예: 홍길동·김영희 가정" }
           - label: "부서 소개"
             name: "departments"
             widget: "list"
