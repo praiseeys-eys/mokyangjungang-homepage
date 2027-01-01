@@ -735,6 +735,10 @@
         <button type="button" class="gallery-arrow next" id="gallery-next" aria-label="다음 사진"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
       </div>
       <p class="gallery-empty" id="gallery-empty" hidden>활동 사진이 곧 올라옵니다.</p>
+      <div id="newfamily" hidden style="margin-top:56px">
+        <div class="gallery-head"><div><h2 style="font-size:clamp(1.6rem,3vw,2.1rem)">새가족 소개</h2><span class="g-sub">목양중앙교회에 오신 새가족을 환영합니다</span></div></div>
+        <div class="gallery-grid all" id="newfamily-grid"></div>
+      </div>
       <p class="sub-empty" id="gallery-sub-empty" hidden>아직 올라온 사진이 없습니다. 관리자 화면에서 사진을 올리면 이곳에 나타납니다.</p>
     </div>
   </section>
@@ -1267,6 +1271,35 @@
               lb.classList.add("open"); document.body.style.overflow = "hidden";
             });
             galleryGrid.appendChild(fig);
+          });
+        }
+        // 새가족 소개 사진 (갤러리 안 별도 항목)
+        var nfPhotos = Array.isArray(c.newfamily_photos) ? c.newfamily_photos.filter(function (p) { return p && p.image; }) : [];
+        var nfGrid = document.getElementById("newfamily-grid");
+        if (nfGrid && nfPhotos.length) {
+          document.getElementById("gallery").hidden = false;
+          document.getElementById("newfamily").hidden = false;
+          var lb2 = document.getElementById("gallery-lightbox");
+          var lbImg2 = document.getElementById("lightbox-img");
+          var lbCap2 = document.getElementById("lightbox-caption");
+          document.getElementById("lightbox-close").addEventListener("click", function () { lb2.classList.remove("open"); lbImg2.removeAttribute("src"); document.body.style.overflow = ""; });
+          lb2.addEventListener("click", function (e) { if (e.target === lb2) { lb2.classList.remove("open"); document.body.style.overflow = ""; } });
+          nfPhotos.forEach(function (p) {
+            var fig = document.createElement("figure"); fig.className = "gallery-item";
+            var btn = document.createElement("button"); btn.type = "button";
+            btn.setAttribute("aria-label", (p.caption || "새가족 사진") + " 크게 보기");
+            var im = document.createElement("img");
+            im.src = p.image; im.alt = p.caption || "새가족 사진"; im.loading = "lazy";
+            btn.appendChild(im); fig.appendChild(btn);
+            if (p.caption) {
+              var cap = document.createElement("figcaption"); cap.textContent = p.caption; fig.appendChild(cap);
+            }
+            btn.addEventListener("click", function () {
+              lbImg2.src = p.image; lbImg2.alt = p.caption || "새가족 사진";
+              lbCap2.textContent = p.caption || "";
+              lb2.classList.add("open"); document.body.style.overflow = "hidden";
+            });
+            nfGrid.appendChild(fig);
           });
         }
       })
